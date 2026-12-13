@@ -1,16 +1,7 @@
 {
-  "updated": "2026-12-12T20:41Z",
+  "updated": "2026-12-13T19:53Z",
   "user": "JasonRoschmann",
   "weeks": [
-    [
-      0,
-      0,
-      6,
-      2,
-      0,
-      4,
-      0
-    ],
     [
       0,
       16,
@@ -109,9 +100,12 @@
       0,
       0,
       1
+    ],
+    [
+      7
     ]
   ],
-  "total": 236,
+  "total": 243,
   "ships": [],
   "source": "graphql"
 }
