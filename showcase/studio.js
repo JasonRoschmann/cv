@@ -3,6 +3,32 @@
 const byId=id=>document.getElementById(id);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const buttons=[...document.querySelectorAll('.switcher button')];
+const photos=byId('courier'),dial=byId('frameDial');
+const files=new Map();let sequence=0;
+function updateFrame(n){
+ n=Math.min(42,Math.max(0,Math.round(n)));dial.value=n;
+ const requested=++sequence;
+ const url='showcase/h-'+String(n).padStart(3,'0')+'.avif';
+ if(!files.has(n)){
+  const img=new Image();img.src=url;
+  files.set(n,img.decode().then(()=>url,()=>null));
+  if(files.size>7)files.delete(files.keys().next().value);
+ }
+ files.get(n).then(src=>{
+  if(requested!==sequence)return;
+  photos.src=src||'nk24.png';byId('frameLabel').textContent=src?String(n+1).padStart(2,'0')+' / 43':'–';
+  byId('frameState').textContent=src?'Originalsequenz':'Statische Vorschau';
+ });
+}
+let motion;
+photos.parentElement.addEventListener('pointermove',ev=>{
+ if(reduced.matches||ev.pointerType!=='mouse')return;
+ const r=photos.getBoundingClientRect();
+ const n=Math.round(42*(ev.clientX-r.left)/r.width);
+ cancelAnimationFrame(motion);
+ motion=requestAnimationFrame(()=>{if(n!==Number(dial.value))updateFrame(n)});
+});
+dial.oninput=()=>updateFrame(Number(dial.value));byId('resetFrame').onclick=()=>updateFrame(21);
 function select(i){
  buttons.forEach((b,j)=>{
  const view=byId(b.getAttribute('aria-controls'));view.hidden=j!==i;
@@ -56,7 +82,7 @@ hero.addEventListener('pointerleave',()=>{cancelAnimationFrame(tilt);face.style.
 const id=x=>document.getElementById(x);
 const mobile=matchMedia('(max-width:820px)').matches;
 const body=document.body;
-
+const nk=id('nk');
 const examples=[
 ['/ask Wie finde ich einen Artikel im Club?','Eine passende Quelle ist vorhanden. Der Bot kann die Antwort auf diesen Beitrag stützen.'],
 ['/ask Wie verbinde ich das?','Womit möchtest du dich verbinden? Ohne den Namen des Werkzeugs fehlt die nötige Information.'],
@@ -81,6 +107,10 @@ function sync(){
 new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['class']});
 views.forEach(v=>new MutationObserver(sync).observe(v,{attributes:true,attributeFilter:['class']}));
 sync();
+function prepareNK(){
+ if(nk.open&&!id('courier').hasAttribute('src'))id('frameDial').dispatchEvent(new Event('input'));
+}
+prepareNK();
 window.remember=function(anchor){
  if(!anchor||window.travelling||location.hash==='#'+anchor)return;
  try{history.pushState(null,'','#'+anchor)}catch{history.replaceState(null,'','#'+anchor)}
@@ -96,13 +126,13 @@ function route(){
  window.revealCase(dest);
  window.switchSection(view.dataset.view);
  if(mobile){body.classList.add('booted','unlocked');window.phoneOpen(view.dataset.view,null)}
- sync();const align=()=>{if(dest===view)return;view.scrollTop+=dest.getBoundingClientRect().top-view.getBoundingClientRect().top-Math.max(14,parseFloat(getComputedStyle(dest).scrollMarginTop)||0)};
+ sync();const align=()=>{if(dest===view)return;view.scrollTop+=dest.getBoundingClientRect().top-view.getBoundingClientRect().top-14};
  requestAnimationFrame(align);
  }finally{window.travelling=false}
 }
 window.addEventListener('popstate',route);
 document.querySelectorAll('.projectcase').forEach(d=>{
- 
+ d.addEventListener('toggle',()=>{if(d===nk)prepareNK()});
  d.querySelector('summary').addEventListener('click',()=>window.remember(d.open?'projekte':d.id));
  d.querySelector('.fold').addEventListener('click',()=>window.remember('projekte'));
 });
@@ -117,45 +147,6 @@ if(mobile){
  if(next==='home')(origin||document.querySelector('.widget')).focus({preventScroll:true});
  };
  new MutationObserver(switchFocus).observe(body,{attributes:true,attributeFilter:['class']});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!id('siteLens').open&&body.classList.contains('app-open'))window.phoneClose()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&body.classList.contains('app-open'))window.phoneClose()});
 }
-})();
-
-;(()=>{const sites=[["NK24 STORE", "Kundenauftrag · Einzelhandel", "nk24.png", "Was gibt es heute im Laden?", "Für den Hamburger Kiezmarkt habe ich die Website allein umgesetzt. Schon auf der Startseite können Besucher zwischen Kiez, Snacks und Frühstück wechseln. Zwei direkte Wege führen ins Sortiment und zum Café.", "Next.js · TypeScript · Playwright"], ["Haruhana", "Konzept · Gastronomie", "showcase/haruhana.webp", "Ein Tisch oder Essen zum Mitnehmen?", "Ich habe Reservierung und Bestellung direkt im Einstieg platziert. Wer erst stöbern möchte, findet Mittagsgerichte und eine Bildergalerie. Die Navigation bleibt beim Scrollen erreichbar.", "React · TypeScript · CSS"], ["Zur Gondel", "Konzept · Bootsvermietung", "showcase/gondel.webp", "Welches Boot passt zum Ausflug?", "Ich habe sechs Bootstypen in einer Bildübersicht angeordnet. Eine animierte Route zeigt, wie sich die Stimmung auf dem Wasser im Tagesverlauf verändert. Bei reduzierter Bewegung bleibt die Strecke ohne Scrollanimation lesbar.", "JavaScript · GSAP · ScrollTrigger"]];
-const get=id=>document.getElementById(id);
-const lens=get('siteLens'),img=get('lensImage'),tabs=get('lensTabs');
-const gallery=[
-[['Startseite','nk24.png'],['Mobil','showcase/mobile.webp'],['Sortiment','showcase/sortiment.webp']],
-[['Startseite','showcase/haruhana.webp'],['Galerie','showcase/galerie.webp']],
-[['Startseite','showcase/gondel.webp'],['Flotte','showcase/flotte.webp']]];
-const set=(key,value)=>get(key).textContent=value;
-function openSite(i){
- const [name,kind,,heading,note,tech]=sites[i];
- set('lensName',name);set('lensKind',kind);set('lensHeading',heading);set('lensNote',note);set('lensTech',tech);
- get('lensLive').hidden=i!==0;
- tabs.replaceChildren();
- gallery[i].forEach(([title,path],j)=>{
- const b=document.createElement('button');b.type='button';b.textContent=title;
- b.onclick=()=>{
-  for(const el of tabs.children)el.setAttribute('aria-pressed',String(el===b));
-  img.alt=name+' · '+title;img.src=path;get('lensLink').href=path;
- };
- tabs.append(b);
- });
- tabs.children[i===0&&innerWidth<560?1:0].click();
- lens.showModal();lens.scrollTop=0;
-}
-document.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>openSite(Number(b.dataset.site)));
-get('lensClose').onclick=()=>lens.close();
-lens.addEventListener('keydown',e=>{
- e.stopPropagation();
- if(['ArrowRight','ArrowLeft'].includes(e.key)){
-  e.preventDefault();
-  const current=[...tabs.children].findIndex(x=>x.getAttribute('aria-pressed')==='true');
-  const next=tabs.children[(current+(e.key==='ArrowRight'?1:-1)+tabs.children.length)%tabs.children.length];
-  next.click();next.focus();
- }
-});
-lens.onclick=e=>{if(e.target===lens){const r=lens.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)lens.close()}};
-
 })();
