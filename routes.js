@@ -167,23 +167,15 @@ for(const t of nav.children)t.setAttribute('aria-pressed',String(t===btn))
 out.innerHTML='<div><small>'+a+'</small><p>'+b+'</p></div><div><small>'+c+'</small><p>'+d+'</p><a href="'+f+'.html">'+e+' ↗</a></div>'}
 })
 nav.firstChild.click()
-if(archive)(q(".archive")||archive).after(root);else (cv||q('.impact')||home).after(root)
+if(archive)(q(".archive")||archive).after(root);else (cv||q('.proof23')||q('.impact')||home).after(root)
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()
 })();
 ;document.addEventListener('DOMContentLoaded',()=>{
 const paths={"duftblick":"Suchanfrage|Duftberatung|Checkout","akquise":"Angebot prüfen|Seite skizzieren|Anschreiben entwerfen","knowledge":"Recherche|Angebotsplanung|Kreativbriefing","at-video":"Wirkstoffe|Liquid-Layout|Vormerkung","seo":"Quellen verbinden|Markup prüfen|Bericht je Shop","pim":"Vorschlag erstellen|Änderungen vergleichen|Freigabe prüfen","studio":"Rohmaterial|Clips schneiden|Varianten prüfen","joker":"Suchbegriff|MCP-Abfrage|Artikel prüfen","club":"Idee|Prototyp|Feedback","nk":"Briefing|Umsetzung|Übergabe","agenturportal":"Briefing|Modellvergleich|Freigabe","export":"Admin API lesen|Inhalte exportieren|Lokal auswerten","mcp":"Einrichtung|Erster Aufruf|Fehlersuche","hermes":"Projekt wählen|Aufgaben gruppieren|Zeitraum prüfen","hermes-studio":"Problem eingrenzen|Ansicht anpassen|Regression prüfen","matching":"Referenz bilden|Urteile vergleichen|Änderung prüfen","video":"Sprechtext|B-Roll|Schnitt","veo":"Figur definieren|Szene variieren|Fassungen vergleichen","licht":"Thema wählen|Text verdichten|Folge planen","angeln":"Angebot wählen|Format anpassen|Reel planen","minjae":"Profil|Kurzvideo|Linkprüfung","agentur":"Filmischer Einstieg|Kristall bewegen|Anfrage öffnen","veil":"Streamansicht|Hinweis|Vorschau","labor":"Historie|Regel anwenden|Referenz vergleichen","tibia":"Spawn-Daten|Lua-Regeln|Spieltest","idle":"Build|Gerätetest|Prüfstand","lab":"Eingabe|Simulation|Bildausgabe","aurora":"Farbe|Bewegung|Lichtverlauf","jasonos":"Projekte erfassen|Seiten bauen|Navigation testen"}
-const bar=document.querySelector('.bar')
-if(bar)bar.insertAdjacentHTML('afterbegin','<a class="start22" href="tibia.html" aria-label="Empire Tibia 7.4 – Serverprojekt öffnen" title="Empire Tibia 7.4"><i></i><span>Empire Tibia</span></a>')
 const css=document.createElement('style')
 css.textContent=`
-.bar .start22{display:flex;align-items:center;gap:6px;flex:none;color:#ffdc91;font:700 13px Manrope,sans-serif;white-space:nowrap;border:1px solid #995f32;border-radius:6px;background:linear-gradient(110deg,#161821,#321d19);padding-right:9px}
-.bar .start22:hover{border-color:#ffdc91}
-.start22 i,.seal21{display:block;width:48px;height:37px;background:center/contain no-repeat url(crest19.png);image-rendering:pixelated}
-@media(max-width:1100px){.bar .start22 span{display:none}.bar .start22{padding:0}}
-@media(max-width:540px){body .bar{padding-inline:6px;gap:5px}.bar .start22 i{width:39px;height:34px}.bar .brand img{display:none}}
-@media(max-width:360px){.bar .brand b{font-size:14px}}
-.seal21{position:absolute;right:10px;bottom:10px;z-index:2;border-radius:5px;background-color:#180f0b;box-shadow:0 0 0 1px #bc8e52;pointer-events:none}
+.seal21{display:block;width:48px;height:37px;background:center/contain no-repeat url(crest19.png);image-rendering:pixelated;position:absolute;right:10px;bottom:10px;z-index:2;border-radius:5px;background-color:#180f0b;box-shadow:0 0 0 1px #bc8e52;pointer-events:none}
 
 nav a[data-to=tibia] img{image-rendering:pixelated;object-fit:contain}
 main .tile{container-type:inline-size}main .tile .flow21{display:flex;align-items:stretch;gap:4px;margin:12px 0 4px;list-style:none;padding:0;line-height:1.35}
@@ -192,7 +184,7 @@ main .tile{container-type:inline-size}main .tile .flow21{display:flex;align-item
 .flow21 li:after{content:'';position:absolute;top:-2px;left:0;height:2px;width:100%;background:#deff55;transform:scaleX(0);transform-origin:left}
 @container(max-width:295px){main .tile .flow21{display:grid;grid-template-columns:1fr;gap:0}.flow21 li{display:flex;gap:10px;padding-block:6px}.flow21 li:before{margin:0}}
 @keyframes stage21{0%{transform:scaleX(0)}22%,76%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-@media(prefers-reduced-motion:no-preference){body:not(.paused) :is(.start22 i,.seal21){background-image:url(crest19.gif)}body:not(.paused) .tile:is(:hover,:focus-visible) .flow21 li:after{animation:stage21 2.4s var(--lag) infinite}}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) .seal21{background-image:url(crest19.gif)}body:not(.paused) .tile:is(:hover,:focus-visible) .flow21 li:after{animation:stage21 2.4s var(--lag) infinite}}
 `
 document.head.append(css)
 for(const card of document.querySelectorAll('.tile[data-kind]')){
