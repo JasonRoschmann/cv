@@ -114,7 +114,7 @@ if(current==='top'){
  frames.forEach((f,j)=>{f.hidden=j!==pos});
  cards.forEach((btn,j)=>btn.setAttribute('aria-pressed',j===pos));
  el('featureNo').textContent='0'+(pos+1)+' / 0'+frames.length;
- if(!paused)anime({targets:frames[pos],opacity:[.3,1],translateX:[14,0],duration:300,easing:'easeOutCubic'});
+ anime.remove(frames);if(!paused)anime({targets:frames[pos],opacity:[.35,1],translateX:[10,0],duration:240,easing:'easeOutCubic'});
  }
  cards.forEach((btn,i)=>btn.onclick=()=>choose(i));
  el('prevFeature').onclick=()=>choose(pos-1);el('nextFeature').onclick=()=>choose(pos+1);
@@ -123,6 +123,11 @@ if(current==='top'){
  el('scene').addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true});
  el('scene').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>58)choose(pos+(d<0?1:-1))},{passive:true});
 }
+const steps=[...document.querySelectorAll('.stepDemo button')];
+steps.forEach((btn,i)=>btn.onclick=()=>{
+ steps.forEach((other,k)=>{other.setAttribute('aria-pressed',k===i);el('illustration-'+k).hidden=k!==i});
+ if(!paused)el('illustration-'+i).animate([{opacity:.55,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:210,easing:'cubic-bezier(.23,1,.32,1)'});
+});
 const consoleView=document.querySelector('profile-console');
 if(consoleView){
  consoleView.openMode(({match:'match',skills:'skills',chat:'ask'})[current],false);
