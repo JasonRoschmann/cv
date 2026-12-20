@@ -137,19 +137,37 @@ function city(n){
  i=(n+9)%9;const [name,x,y,z,total,surface,kinds]=window.territory15[i],pin=q('.mini16 i');
  const X=(x-31800)/16.2,Y=(y-31350)/16.2;
  const row=q('.window14 img:first-child'),cross=q('.cross14');
- const left=Math.max(-170,Math.min(0,50-2.7*X)),top=Math.max(-372.5,Math.min(0,50-4.725*Y));
+ const win=q(".window14"),ratio=2.7*win.clientWidth/win.clientHeight;const left=Math.max(-170,Math.min(0,50-2.7*X)),top=Math.max(100-ratio*100,Math.min(0,50-ratio*Y));
  row.style.left=left+'%';row.style.top=top+'%';row.style.transform='none';row.alt=name+' · Referenzkarte 7.4';
- cross.style.left=(left+X*2.7)+'%';cross.style.top=(top+Y*4.725)+'%';
- q('#place16').textContent=name;pin.style.left=(x-31800)/16.2+'%';pin.style.top=(y-31350)/16.2+'%';
+ cross.style.left=(left+X*2.7)+'%';cross.style.top=(top+Y*ratio)+'%';
+ q('#place16').textContent=name;q('#event18').textContent=name+' · '+total+' Spawn-Gruppen · '+surface+' an der Oberfläche';pin.style.left=(x-31800)/16.2+'%';pin.style.top=(y-31350)/16.2+'%';
  q('#loc16').innerHTML='<strong>'+total+' Gruppen</strong><em style="--p:'+100*surface/total+'%"></em>'+surface+' an der Oberfläche<br>'+kinds.join('<br>');
 }
 q('#prev16').onclick=()=>{city(i-1);q('#still15').click()};q('#next16').onclick=()=>{city(i+1);q('#still15').click()};city(0);
-for(const a of all('.right16 a'))a.onclick=()=>all('#towns11 button')[i].click();
-all('#towns11 button').forEach((a,k)=>a.addEventListener('click',()=>city(k)));
+for(const a of all('.right16 a[href="#atlas10"]'))a.onclick=()=>all('#towns11 button')[i].click();
+all('#towns11 button').forEach((a,k)=>a.addEventListener('click',()=>city(k)));new ResizeObserver(()=>city(i)).observe(q(".window14"));
 const big=q('#expand16'),viewer=q('#viewer15');
 function enlarge(on){viewer.classList.toggle('big',on);big.setAttribute('aria-pressed',on);big.textContent=on?'Schließen':'Großansicht';for(const el of all('header,footer,main>section:not(#gate),#gate>.intro,#gate>.facts,.desk16>aside,.cmd16'))el.inert=on;big.focus({preventScroll:true})}
 big.onclick=()=>enlarge(!viewer.classList.contains('big'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('big'))enlarge(false)});
 q('#log16').onclick=()=>{if(viewer.classList.contains('big'))enlarge(false);q('#still15').click();location.hash='journal';q('#entries14 button').focus({preventScroll:true})};
 q('.cmd16 a:last-child').onclick=()=>q('#trailer12 details').open=true
+})();
+;(()=>{
+const pin=q('#pin18');
+pin.onclick=()=>{pin.setAttribute('aria-pressed',!document.body.classList.toggle('wide18'))};
+function unfold(target){
+ const el=target?.closest('section.closed18');if(el)el.querySelector('.fold18').click()
+}
+for(const head of all('main>section:not(#gate)>h2')){
+ const parent=head.parentElement,b=document.createElement('button'),title=head.innerText;
+ b.className='fold18';head.append(b);
+ function set(closed){parent.classList.toggle('closed18',closed);b.textContent=closed?'+':'−';b.setAttribute('aria-expanded',!closed);b.setAttribute('aria-label',title+(closed?' öffnen':' einklappen'))}
+ b.onclick=()=>set(!parent.classList.contains('closed18'));set(false)
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)unfold(document.getElementById(a.hash.slice(1)))},true);
+window.addEventListener('hashchange',()=>unfold(document.getElementById(location.hash.slice(1))));
+for(const link of all('.strip17 button'))link.addEventListener('click',()=>q('#event18').textContent='Bildarchiv · '+link.title+' · Referenz von Mintwall');
+q('#still15').addEventListener('click',()=>q('#event18').textContent='Karte · '+q('#place16').textContent);
+q('#movie16').addEventListener('click',()=>q('#event18').textContent='Tibia · Offizieller Trailer von CipSoft')
 })();
