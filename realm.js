@@ -1,6 +1,6 @@
 const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],media=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=media.matches;
-function sync(){document.body.classList.toggle('still',paused);q('#fx').textContent=paused?'▶ Motion':'Ⅱ Motion';q('#chart13').hidden=paused;q('#chart13').style.display=paused?'none':'block';q('#still13').hidden=!paused}
+function sync(){document.body.classList.toggle('still',paused);q('#fx').textContent=paused?'▶ Motion':'Ⅱ Motion';q('#chart13').hidden=paused;document.getAnimations().forEach(a=>{if(paused&&a.effect?.target?.closest('#journal,.wirePath,#atlas10'))a.finish()});q('#chart13').style.display=paused?'none':'block';q('#still13').hidden=!paused}
 media.onchange=()=>{paused=media.matches;sync()};q('#fx').onclick=()=>{paused=!paused;sync()};sync();
 q('#full').hidden=!document.fullscreenEnabled;q('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{q('#full').hidden=true}};
 document.onfullscreenchange=()=>q('#full').textContent=document.fullscreenElement?'Verlassen':'Vollbild';
@@ -46,3 +46,20 @@ addEventListener('scroll',highlight,{passive:true});highlight();
  output.textContent=m<50?'Mentor braucht Level 50.':a>30?'Lehrling darf höchstens Level 30 haben.':'+'+Math.floor(x/10)+' EP Gruppenbonus';
  };box.oninput()
 }
+const reports=[
+['Questwege','Im Spiel geprüft · Rookgaard','Die Höhle war begehbar. Der Eingang fehlte.','Der Server startete und die Felder waren frei. Erst beim Spielen fiel auf, dass die Höhle vom übrigen Rookgaard aus unerreichbar war. Ich nahm 13 von 14 Platzierungen zurück und ergänzte die Prüfung in Remere’s Map Editor.','Eine Breitensuche ab dem Tempel fand auf sechs Ebenen 93.961 erreichbare Felder und 15 mögliche Verstecke. Diese Kandidaten mussten anschließend einzeln geprüft werden.','Kartentest · Mai 2026'],
+['Kartenwerkzeuge','Laufzeitscan · Rookgaard, Thais und Carlin','Welche Objekte reagieren im Spiel?','Mein Kartenscanner untersuchte in drei Städten rund 194.000 Felder und erfasste 6.333 interaktive Objekte. Für die Hebel an Brücke und Mauer in Rookgaard legte ich eindeutige Action-IDs fest.','Ich dokumentierte zehn Hebel, darunter eine Folge aus vier Schaltern für ein Rätsel. Einzelne Funktionen waren noch Platzhalter.','Git · de4d224 / dc07527 / 91b8d71'],
+['NPC-Dialoge','Qualitätsprüfung · 9 NPCs','Elf Korrekturen an den Dialogen','Ein Gespräch kann technisch funktionieren und trotzdem unpassend klingen. Deshalb prüfte mein Werkzeug für jeden NPC das Schlüsselwort und die zugehörige Antwort gemeinsam.','Vier Kriterien bestimmten die Bewertung. Passt die Antwort zur Vorlage, ergibt sie im Kontext Sinn, ist sie freundlich und klingt sie nach der jeweiligen Figur? Für diese Prüfung genügten feste Regeln.','Dialogprüfung · Mai 2026'],
+['Beute und Raids','Beute im Spiel geprüft · Raids implementiert','Ein Life Crystal beim Drachen','Ich überarbeitete die Beutetabellen von zehn Monstern. Beim Drachen bestätigte ein Fund im Spiel, dass der Life Crystal tatsächlich vergeben wurde. Die Häufigkeit lässt sich aus einem Fund nicht ableiten.','Für zeitgesteuerte Boss-Raids implementierte ich getrennte Belohnungen für den letzten Treffer und den höchsten verursachten Schaden.','Git · 9271d46 / 068ff8b'],
+['Ehre und Outfits','Mit Testfigur geprüft','Von Exemplar zu Legend','Beim Freischalten eines mythischen Outfits stieg die Ehre meiner Testfigur von 131 auf 231 Punkte. Damit wechselte auch der Rang von Exemplar zu Legend.','Das Mentorensystem verbindet den Abschluss einer Ausbildung mit dem Ehrensystem. Die gemeinsame Erfahrung fließt außerdem in das Gruppenprotokoll ein.','Git · b88af55 / d7a6143 / 250509a'],
+['Client und Server','Nachrichtentest · OTClient und TFS','Vom Client zum Server und zurück','Ich prüfte mit einem Testspieler, ob eine JSON-Nachricht auf dem Server ankommt und die Antwort wieder im Client erscheint. Der Test deckte beide Übertragungsrichtungen ab.','Zusätzlich verglich ich 99 vorbereitete Dateien auf mögliche ID-Konflikte und prüfte 76 API-Methoden im Quellcode. In der Serverkonsole weiter unten kannst du den Rückweg simulieren.','Privater Testbetrieb · 2026']
+];
+const list14=q('#entries14'),article=q('#report14');
+reports.forEach(([name,tag,title,first,second,ref],i)=>{
+ const btn=document.createElement('button');btn.textContent='0'+(i+1)+'  '+name;list14.append(btn);
+ btn.onclick=()=>{
+  for(const item of list14.children)item.setAttribute('aria-pressed',item===btn);
+  article.innerHTML='<small>'+tag+'</small><h3>'+title+'</h3><p>'+first+'</p>'+(i?'':'<div class="meter14" aria-hidden="true">'+'<i></i>'.repeat(14)+'</div>')+'<p>'+second+'</p><code>'+ref+'</code>';
+  if(!paused){article.animate([{opacity:.55,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});all('.meter14 i').forEach((el,k)=>el.animate([{opacity:0},{opacity:1}],{duration:120,delay:k*42,fill:'backwards'}))}
+ }
+});list14.firstChild.click();
