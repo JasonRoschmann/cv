@@ -5,6 +5,8 @@
 
 [Web-Lebenslauf](https://jasonroschmann.github.io/cv/#werdegang) · [Projektportfolio](https://jasonroschmann.github.io/cv/portfolio-2026.html) · [FlowKI Club und JokerSystems](https://jasonroschmann.github.io/cv/#club)
 
+[Lebenslauf Shopify · PDF, 2 Seiten](Jason_Roschmann_Lebenslauf_Shopify.pdf) · [Portfolio Shopify-Projekte · PDF, 11 Seiten](Jason_Roschmann_Portfolio_Shopify_Projekte.pdf)
+
 ## Ablauf
 
 ```mermaid

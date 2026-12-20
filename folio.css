@@ -89,3 +89,11 @@ footer p{color:#222}
 @media(max-width:1050px){.impact a{align-items:flex-start;flex-direction:column;justify-content:start}.clubfront{display:block}.clubfront h3{margin-top:24px}.intro .line{margin:8px 0}.intro .pill{margin-right:12px}}
 @media(max-width:760px){.hero .intro p{max-width:100%}.intro .pill{margin:0}.hero .intro{gap:0 8px}.hero .intro a{font-size:12px}.impact{gap:12px}.impact a{padding:16px 0}.impact strong{font-size:clamp(22px,6.3vw,34px)}.impact span{font-size:10px}.impact br{display:none}.impact span{white-space:normal}.studiohead{padding-block:26px}}
 @media(min-width:1051px){.intro .line{margin-left:14px}}
+.downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:32px 0 52px}
+.downloads a{display:grid;grid-template-columns:36% auto;align-items:center;gap:6%;padding:5%;background:#1c1e20;border:1px solid var(--rule);border-radius:16px}
+.downloads img{width:100%;height:clamp(115px,11vw,172px);object-fit:contain;filter:drop-shadow(0 10px 12px #0006);transition:transform .3s var(--ease)}
+.downloads strong{display:block;margin-top:8px}.downloads small{letter-spacing:.03em}
+.pdfend{display:inline-block;margin:18px;font-size:14px;text-decoration:underline}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.downloads a:hover img{transform:rotate(-3deg) scale(1.05)}}
+@media(max-width:900px){.downloads{grid-template-columns:1fr}.pdfjump{display:none}.downloads a{padding:16px}.pdfend{margin:18px 0;display:block}}
+@media print{.downloads,.pdfend{display:none}}
