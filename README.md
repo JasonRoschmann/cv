@@ -3,15 +3,7 @@
 [![Prüfung](https://github.com/JasonRoschmann/cv/actions/workflows/pruefung.yml/badge.svg)](https://github.com/JasonRoschmann/cv/actions/workflows/pruefung.yml)
 [![gemergte Pull Requests](badge-prs.svg)](https://jasonroschmann.github.io/cv/#github)
 
-Mein Lebenslauf als Web-App und in Druck- und ATS-Fassungen – aus denselben Quellen gebaut, bei jeder Änderung geprüft, die PR-Zahlen zählen sich täglich selbst.
-
-**[Web-CV](https://jasonroschmann.github.io/cv/)** ·
-[Lebenslauf DE (PDF)](https://jasonroschmann.github.io/cv/Jason_Roschmann_CV.pdf) ·
-[CV EN (PDF)](https://jasonroschmann.github.io/cv/Jason_Roschmann_CV_EN.pdf) ·
-[Marketing-Fassung (PDF)](https://jasonroschmann.github.io/cv/Jason_Roschmann_CV_Marketing.pdf) ·
-[Belegmappe: drei Shop-Fälle (PDF)](https://jasonroschmann.github.io/cv/Jason_Roschmann_Belegmappe.pdf) ·
-[ATS DE](https://jasonroschmann.github.io/cv/ats-cv/Jason_Roschmann_CV_ATS.pdf) /
-[EN](https://jasonroschmann.github.io/cv/ats-cv/Jason_Roschmann_CV_ATS_EN.pdf)
+[Web-Lebenslauf](https://jasonroschmann.github.io/cv/#werdegang) · [Projektportfolio](https://jasonroschmann.github.io/cv/portfolio-2026.html) · [FlowKI Club und JokerSystems](https://jasonroschmann.github.io/cv/#club)
 
 ## Ablauf
 
