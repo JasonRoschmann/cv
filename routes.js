@@ -122,7 +122,7 @@ main .revenue11 .range20{display:grid;grid-template-columns:47px 1fr auto;align-
 .route20 header{height:auto;position:static;padding:0;display:grid;grid-template-columns:1fr 30%;gap:16px;background:none;border:0}
 .route20 h3{font:800 clamp(22px,2.4vw,38px)/1.13 Manrope,sans-serif;letter-spacing:-.04em;margin:8px 0}
 .route20 small{font:600 12px/1.5 monospace;color:#91e4cd;letter-spacing:.05em}
-.route20 .signal{background:url(signal20.png) center/contain no-repeat;image-rendering:pixelated}
+.route20 .signal{min-height:84px;background:var(--diagram) center/contain no-repeat;image-rendering:pixelated}
 .route20 .steps20{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
 .route20 button{cursor:pointer;background:#202b2c;color:#fff;border:1px solid #506060;border-radius:6px;padding:10px 14px;font:650 14px Manrope,sans-serif}
 .route20 button[aria-pressed=true]{color:#111;background:#e1ff52}
@@ -134,11 +134,11 @@ main .revenue11 .range20{display:grid;grid-template-columns:47px 1fr auto;align-
 @keyframes rise20{from{transform:translateY(7px);opacity:.4}}
 @keyframes draw20{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:no-preference){
-body:not(.paused) .route20 .signal{background-image:url(signal20.gif)}
+body:not(.paused) .route20 .signal{background-image:var(--moving)}
 body:not(.paused) .range20 b{animation:draw20 .85s ease-out}
 body:not(.paused) .answer20>div{animation:rise20 .3s ease-out}
 }
-@media(max-width:680px){.route20 .answer20{grid-template-columns:1fr;gap:6px}.route20 header{grid-template-columns:1fr}.route20 .signal{height:52px;background-position:left}.route20 button{flex:auto}.route20{margin:22px 4%}}
+@media(max-width:680px){.route20 .answer20{grid-template-columns:1fr;gap:6px}.route20 header{grid-template-columns:1fr}.route20 .signal{height:82px;background-position:left}.route20 button{flex:auto}.route20{margin:22px 4%}}
 `;document.head.append(css)
 function init(){
 const q=s=>document.querySelector(s),rev=q('.revenue11 em')
@@ -156,7 +156,14 @@ const examples=[
 const nav=root.querySelector('.steps20'),out=root.querySelector('.answer20')
 examples.forEach(([label,a,b,c,d,e,f],i)=>{
 const btn=document.createElement('button');btn.type='button';btn.textContent=label;nav.append(btn)
-btn.onclick=()=>{for(const t of nav.children)t.setAttribute('aria-pressed',String(t===btn))
+btn.onclick=()=>{
+const signal=root.querySelector('.signal')
+signal.style.setProperty('--diagram','url(journey'+i+'-22.png)')
+signal.style.setProperty('--moving','url(journey'+i+'-22.gif)')
+signal.setAttribute('role','img')
+signal.removeAttribute('aria-hidden')
+signal.setAttribute('aria-label',['Produktauswahl, Duft und Warenkorb','Betriebsdaten, KI und Entwurf','Anfrage, Bauvorhaben und Formular'][i])
+for(const t of nav.children)t.setAttribute('aria-pressed',String(t===btn))
 out.innerHTML='<div><small>'+a+'</small><p>'+b+'</p></div><div><small>'+c+'</small><p>'+d+'</p><a href="'+f+'.html">'+e+' ↗</a></div>'}
 })
 nav.firstChild.click()
@@ -166,15 +173,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 ;document.addEventListener('DOMContentLoaded',()=>{
 const paths={"duftblick":"Suchanfrage|Duftberatung|Checkout","akquise":"Angebot prüfen|Seite skizzieren|Anschreiben entwerfen","knowledge":"Recherche|Angebotsplanung|Kreativbriefing","at-video":"Wirkstoffe|Liquid-Layout|Vormerkung","seo":"Quellen verbinden|Markup prüfen|Bericht je Shop","pim":"Vorschlag erstellen|Änderungen vergleichen|Freigabe prüfen","studio":"Rohmaterial|Clips schneiden|Varianten prüfen","joker":"Suchbegriff|MCP-Abfrage|Artikel prüfen","club":"Idee|Prototyp|Feedback","nk":"Briefing|Umsetzung|Übergabe","agenturportal":"Briefing|Modellvergleich|Freigabe","export":"Admin API lesen|Inhalte exportieren|Lokal auswerten","mcp":"Einrichtung|Erster Aufruf|Fehlersuche","hermes":"Projekt wählen|Aufgaben gruppieren|Zeitraum prüfen","hermes-studio":"Problem eingrenzen|Ansicht anpassen|Regression prüfen","matching":"Referenz bilden|Urteile vergleichen|Änderung prüfen","video":"Sprechtext|B-Roll|Schnitt","veo":"Figur definieren|Szene variieren|Fassungen vergleichen","licht":"Thema wählen|Text verdichten|Folge planen","angeln":"Angebot wählen|Format anpassen|Reel planen","minjae":"Profil|Kurzvideo|Linkprüfung","agentur":"Filmischer Einstieg|Kristall bewegen|Anfrage öffnen","veil":"Streamansicht|Hinweis|Vorschau","labor":"Historie|Regel anwenden|Referenz vergleichen","tibia":"Spawn-Daten|Lua-Regeln|Spieltest","idle":"Build|Gerätetest|Prüfstand","lab":"Eingabe|Simulation|Bildausgabe","aurora":"Farbe|Bewegung|Lichtverlauf","jasonos":"Projekte erfassen|Seiten bauen|Navigation testen"}
-const hero=document.querySelector('.portal .player')
-if(hero)hero.insertAdjacentHTML('beforeend','<a class="emp21" href="tibia.html" aria-label="Empire Tibia 7.4 – zum privaten Serverprojekt"><i></i><span>Empire Tibia<small>Server 7.4 ↗</small></span></a>')
+const bar=document.querySelector('.bar')
+if(bar)bar.insertAdjacentHTML('afterbegin','<a class="start22" href="tibia.html" aria-label="Empire Tibia 7.4 – Serverprojekt öffnen" title="Empire Tibia 7.4"><i></i><span>Empire Tibia</span></a>')
 const css=document.createElement('style')
 css.textContent=`
-.portal .player .emp21{margin-left:auto;display:flex;align-items:center;gap:6px;border-radius:8px;padding:4px 9px 4px 3px;border:1px solid #876134;background:linear-gradient(125deg,#2c1e19,#171619);box-shadow:inset 0 0 12px #fca03210;color:#ffda8b;font:700 13px/1.2 Manrope,sans-serif;white-space:nowrap;transition:border-color .2s,transform .2s}
-.portal .player .emp21 small{font:500 11px/1.5 Manrope,sans-serif;display:block;color:#dbbf93;margin:0}
-.emp21 i,.seal21{display:block;width:52px;height:40px;background:center/contain no-repeat url(crest19.png);image-rendering:pixelated}
+.bar .start22{display:flex;align-items:center;gap:6px;flex:none;color:#ffdc91;font:700 13px Manrope,sans-serif;white-space:nowrap;border:1px solid #995f32;border-radius:6px;background:linear-gradient(110deg,#161821,#321d19);padding-right:9px}
+.bar .start22:hover{border-color:#ffdc91}
+.start22 i,.seal21{display:block;width:48px;height:37px;background:center/contain no-repeat url(crest19.png);image-rendering:pixelated}
+@media(max-width:1100px){.bar .start22 span{display:none}.bar .start22{padding:0}}
+@media(max-width:540px){body .bar{padding-inline:6px;gap:5px}.bar .start22 i{width:39px;height:34px}.bar .brand img{display:none}}
+@media(max-width:360px){.bar .brand b{font-size:14px}}
 .seal21{position:absolute;right:10px;bottom:10px;z-index:2;border-radius:5px;background-color:#180f0b;box-shadow:0 0 0 1px #bc8e52;pointer-events:none}
-.portal .player .emp21:hover{border-color:#ffda8b;transform:translateY(-2px)}
+
 nav a[data-to=tibia] img{image-rendering:pixelated;object-fit:contain}
 main .tile{container-type:inline-size}main .tile .flow21{display:flex;align-items:stretch;gap:4px;margin:12px 0 4px;list-style:none;padding:0;line-height:1.35}
 .flow21 li{border-top:2px solid #395454;padding:9px 3px 4px;flex:1;min-width:0;font:600 12px/1.4 Manrope,sans-serif;color:#d0dfdc;hyphens:auto;overflow-wrap:anywhere;position:relative}
@@ -182,9 +192,7 @@ main .tile{container-type:inline-size}main .tile .flow21{display:flex;align-item
 .flow21 li:after{content:'';position:absolute;top:-2px;left:0;height:2px;width:100%;background:#deff55;transform:scaleX(0);transform-origin:left}
 @container(max-width:295px){main .tile .flow21{display:grid;grid-template-columns:1fr;gap:0}.flow21 li{display:flex;gap:10px;padding-block:6px}.flow21 li:before{margin:0}}
 @keyframes stage21{0%{transform:scaleX(0)}22%,76%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-@media(prefers-reduced-motion:no-preference){body:not(.paused) :is(.emp21 i,.seal21){background-image:url(crest19.gif)}body:not(.paused) .tile:is(:hover,:focus-visible) .flow21 li:after{animation:stage21 2.4s var(--lag) infinite}}
-@media(max-width:1150px){.portal .player .emp21{padding:1px}.portal .player .emp21 span{display:none}}
-@media(max-width:480px){.portal .player .emp21{padding:2px}.emp21 i{width:44px;height:34px}}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) :is(.start22 i,.seal21){background-image:url(crest19.gif)}body:not(.paused) .tile:is(:hover,:focus-visible) .flow21 li:after{animation:stage21 2.4s var(--lag) infinite}}
 `
 document.head.append(css)
 for(const card of document.querySelectorAll('.tile[data-kind]')){
