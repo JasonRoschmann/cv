@@ -3,18 +3,56 @@
 <title>Empire Tibia 7.4 · Privater Server von Jason Roschmann</title>
 <meta name="description" content="Jason Roschmann dokumentiert seinen spielbaren Tibia-Privatserver. Kartenanalyse, NPC-Dialoge, Lua-Spielregeln und Tests mit OTClient.">
 <meta property="og:image" content="https://jasonroschmann.github.io/cv/atlas.webp">
-<link rel="icon" href="jr.svg"><link rel="stylesheet" href="realm.css?v=15"><link rel="preload" href="pixel.ttf" as="font" type="font/ttf" crossorigin></head>
+<link rel="icon" href="jr.svg"><link rel="stylesheet" href="realm.css?v=16"><link rel="preload" href="pixel.ttf" as="font" type="font/ttf" crossorigin></head>
 <body id="top">
 <header><a href="projekte.html">← Portfolio</a><nav id="explorer" aria-label="Projektkapitel"><a href="#gate">Projekt</a><a href="#quest15">Rätsel</a><a href="#journal">Tests</a><a href="#atlas10">Karte</a><a href="#guild">Lua</a><a href="#tech">Server</a></nav><button id="fx">Ⅱ Motion</button><button id="full">Vollbild</button></header>
 <main id="empire">
 <section id="gate">
-<div class="intro"><small>Jason Roschmann / Serverentwicklung</small><h1>Empire Tibia</h1><div class="status14"><i></i>Im privaten Testbetrieb spielbar · 2026</div>
-<p>Für meinen privaten Server habe ich Spielregeln in Lua entwickelt, Questwege geprüft und die Beute von zehn Monstern überarbeitet. Mein Vorbild war Tibia 7.4.</p>
-<div class="go"><a href="#quest15"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M18 22H6V20H18V22ZM6 20H4V18H6V20ZM20 20H18V18H20V20ZM10 16H12V18H10V19H8V10H10V16ZM4 18H2V6H4V18ZM22 18H20V6H22V18ZM14 16H12V14H14V16ZM16 14H14V8H12V6H14V5H16V14ZM13 13H11V11H13V13ZM12 10H10V8H12V10ZM6 6H4V4H6V6ZM20 6H18V4H20V6ZM18 4H6V2H18V4Z"/></svg> Spurensuche starten</a><a href="#journal">Meine Arbeit ↓</a></div></div>
+<div class="intro"><div><small>Jason Roschmann / Serverentwicklung</small><h1>Empire Tibia</h1></div><div class="summary16"><div class="status14"><i></i>Im privaten Testbetrieb spielbar · 2026</div><p>Ich habe einen privaten Server nach dem Vorbild von Tibia 7.4 aufgebaut. Meine Arbeit reicht von den Lua-Regeln für Beute und Gruppen bis zur Wegsuche auf der Karte.</p></div></div>
+<div class="desk16">
+<aside class="left16"><div class="box16"><div class="title14"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+  <path d="M4 2h16v2H4zM2 4h2v10H2zm18 0h2v10h-2zM4 14h2v2H4zm2 2h2v2H6zm4 4h4v2h-4zm10-6h-2v2h2zm-2 2h-2v2h2zm-2 2h-2v2h2zm-6 0H8v2h2z"/>
+</svg>
+ Charakter</div><div class="sprite16"><img src="https://www.cipsoft.com/images/Content/tibia_ritter.png" alt="Tibia-Ritter von CipSoft" referrerpolicy="no-referrer" id="knight16"><div class="backup16" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+  <path d="M4 2h16v2H4zM2 4h2v10H2zm18 0h2v10h-2zM4 14h2v2H4zm2 2h2v2H6zm4 4h4v2h-4zm10-6h-2v2h2zm-2 2h-2v2h2zm-2 2h-2v2h2zm-6 0H8v2h2z"/>
+</svg>
+</div></div><small id="artist16">Empire · Serverprojekt</small></div>
+<div class="box16"><div class="title14"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+  <path d="M6 7h4v2H6zm0 8h4v2H6zM2 5h2v14H2zm18 0h2v14h-2zM4 19h16v2H4zM4 3h16v2H4zm0 8h16v2H4z"/>
+</svg>
+ Server</div><dl><dt>Welt</dt><dd>Empire</dd><dt>Vorbild</dt><dd>7.4</dd><dt>Engine</dt><dd>TFS</dd><dt>Skripte</dt><dd>Lua</dd><dt>Client</dt><dd>OTClient</dd></dl></div></aside>
 <div class="panel14" id="viewer15"><div class="title14"><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
   <path d="M11 2h2v2h-2zM9 4h2v12H9zm4 0h2v12h-2zM7 16h10v2H7zm4 2h2v4h-2z"/>
 </svg>
- Tibia · Spielreferenzen</span><button id="still15">Karte</button></div><div class="window14"><img src="atlas.webp" alt="Referenzkarte von Rookgaard und Thais"><div class="cross14"></div><img id="scene15" hidden alt=""></div><div id="clips15"><button>Magic Wall</button><button>Szene 02</button><button>Szene 03</button></div><div class="credit15"><span id="note15" aria-live="polite"></span> <a id="origin15" rel="noopener" target="_blank">Tenor ↗</a></div></div><div class="facts"><a href="#journal"><b>93.961</b>erreichbare Felder</a><a href="#journal"><b>6.333</b>interaktive Objekte im Scan</a><a href="#guild"><b>+10 %</b>Gruppenbonus in Lua</a></div></section>
+ Tibia · Spielreferenzen</span><button id="expand16" aria-pressed="false">Vergrößern</button></div>
+<div class="window14"><img src="atlas.webp" alt="Referenzkarte von Rookgaard und Thais"><div class="cross14"></div><img id="scene15" hidden alt=""><div id="video16" hidden></div></div>
+<div id="clips15"><button>Magic Wall</button><button>GIF 02</button><button>GIF 03</button></div><div class="tools16"><button id="still15"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M4 20h2v2H2V6h2v14Zm12 0h2v2h-4v-2h-2v-2h2V8h-2V6h4v14Zm-8 0H6v-2h2v2Zm12 0h-2v-2h2v2ZM10 4h2v2h-2v10h2v2H8V4H6V2h4v2Zm12 14h-2V4h-2V2h4v16ZM6 6H4V4h2v2Zm12 0h-2V4h2v2Z"/></svg> Karte</button><button id="movie16">▶ CipSoft-Trailer</button><button id="log16"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+  <path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zM6 16h2v2H6zm2-2h2v2H8zm-2-2h2v2H6z"/>
+</svg>
+ Protokoll</button></div>
+<div class="credit15"><span id="note15" aria-live="polite"></span> <a id="origin15" rel="noopener" target="_blank">Tenor ↗</a></div></div>
+<aside class="right16"><div class="box16"><div class="title14"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M18 22H6V20H18V22ZM6 20H4V18H6V20ZM20 20H18V18H20V20ZM10 16H12V18H10V19H8V10H10V16ZM4 18H2V6H4V18ZM22 18H20V6H22V18ZM14 16H12V14H14V16ZM16 14H14V8H12V6H14V5H16V14ZM13 13H11V11H13V13ZM12 10H10V8H12V10ZM6 6H4V4H6V6ZM20 6H18V4H20V6ZM18 4H6V2H18V4Z"/></svg> Minikarte</div><a class="mini16" href="#atlas10"><img src="atlas.webp" alt="Zum Weltatlas"><i></i></a><div class="town16"><button aria-label="Voriger Ort" id="prev16">‹</button><a id="place16" href="#atlas10">Rookgaard</a><button aria-label="Nächster Kartenort" id="next16">›</button></div></div>
+<div class="box16"><div class="title14"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+  <path d="M5 1h14v2H5zM3 3h2v2H3zm0 16h2v2H3zm16 0h2v2h-2zm0-16h2v2h-2zm2 2h2v14h-2zM5 21h14v2H5zM1 5h2v14H1zm8 0h6v2H9zM5 9h2v6H5zm4 8h6v2H9zm8-8h2v6h-2zm-6 0h2v2h-2zM7 7h2v2H7zm0 8h2v2H7zm8 0h2v2h-2zm0-8h2v2h-2zm-6 4h2v2H9zm2 2h2v2h-2zm2-2h2v2h-2z"/>
+</svg>
+ Felddaten</div><div id="loc16"></div></div></aside>
+<div class="cmd16"><a href="#quest15"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M18 22H6V20H18V22ZM6 20H4V18H6V20ZM20 20H18V18H20V20ZM10 16H12V18H10V19H8V10H10V16ZM4 18H2V6H4V18ZM22 18H20V6H22V18ZM14 16H12V14H14V16ZM16 14H14V8H12V6H14V5H16V14ZM13 13H11V11H13V13ZM12 10H10V8H12V10ZM6 6H4V4H6V6ZM20 6H18V4H20V6ZM18 4H6V2H18V4Z"/></svg><span>Spurensuche</span></a><a href="#journal"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+  <path d="M4 2h2v20H4z"/>
+  <path d="M4 4h16v2H4zm12 2h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zM4 12h16v2H4z"/>
+</svg>
+<span>Spieltests</span></a><a href="#atlas10"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M4 20h2v2H2V6h2v14Zm12 0h2v2h-4v-2h-2v-2h2V8h-2V6h4v14Zm-8 0H6v-2h2v2Zm12 0h-2v-2h2v2ZM10 4h2v2h-2v10h2v2H8V4H6V2h4v2Zm12 14h-2V4h-2V2h4v16ZM6 6H4V4h2v2Zm12 0h-2V4h2v2Z"/></svg><span>Weltatlas</span></a><a href="#guild"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+  <path d="M3 3h2v12H3zm16 0h2v12h-2zm-8 0h2v2h-2zM9 5h2v2H9zM5 5h2v2H5z"/>
+  <path d="M3 3h2v2H3zm4 4h2v2H7zm6-2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zM5 15h14v2H5zm-2 4h18v2H3z"/>
+</svg>
+<span>Mentoren</span></a><a href="#tech"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+  <path d="M6 7h4v2H6zm0 8h4v2H6zM2 5h2v14H2zm18 0h2v14h-2zM4 19h16v2H4zM4 3h16v2H4zm0 8h16v2H4z"/>
+</svg>
+<span>Server</span></a><a href="#trailer12"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+  <path d="M11 2h2v2h-2zM9 4h2v12H9zm4 0h2v12h-2zM7 16h10v2H7zm4 2h2v4h-2z"/>
+</svg>
+<span>Originalspiel</span></a></div>
+</div>
+<div class="facts"><a href="#journal"><b>93.961</b>erreichbare Felder</a><a href="#journal"><b>6.333</b>interaktive Objekte im Scan</a><a href="#guild"><b>+10 %</b>Gruppenbonus in Lua</a></div></section>
 <section id="quest15"><small>Spielbare Datenanalyse / Tibia 7.4</small><h2>Auf den Spuren der Monster</h2><p>Erkennst du den Ort an den drei häufigsten Monstern? In jeder Runde stammen die Hinweise aus den Spawn-Daten im Umkreis von 80 Feldern. Ein zusätzlicher Hinweis kostet einen Punkt.</p><div class="game15 frame"><div class="title14"><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
   <path d="M4 2h2v20H4z"/>
   <path d="M4 4h16v2H4zm12 2h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zM4 12h16v2H4z"/>
@@ -36,4 +74,4 @@
 <div class="gallery"><a href="https://www.cipsoft.com/en/press/press-releases/257-tibia-turns-25" target="_blank" rel="noopener"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.cipsoft.com/images/contentImages/25years.png" alt="25 Jahre Tibia"><span>25 Jahre Tibia ↗</span></a><a href="https://www.cipsoft.com/en/press/press-releases/393-tibia-summer-update-2025" target="_blank" rel="noopener"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.cipsoft.com/images/contentImages/tibia_summer2025.png" alt="Sommer 2025"><span>Sommer 2025 ↗</span></a><a href="https://www.cipsoft.com/en/press/press-releases/411-tibia-winter-update-2025" target="_blank" rel="noopener"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.cipsoft.com/images/contentImages/tibia_news_wu2025.png" alt="Winter 2025"><span>Winter 2025 ↗</span></a></div>
 <p>Beide Filme stammen von CipSoft. Sie zeigen das Originalspiel und seine Geschichte. Die Aufnahmen entstanden unabhängig von meinem Server und zeigen auch spätere Versionen.</p><div id="film"></div><button id="watch12">▶ Gameplay-Trailer</button> <button id="years">▶ 25 Jahre Tibia</button>　<a href="https://www.youtube.com/watch?v=OpAaLT_PTCU">Auf YouTube ansehen ↗</a><p class="note">Beim Laden wird eine Verbindung zu YouTube hergestellt. Offizielle Motive © <a href="https://www.cipsoft.com/en/games/tibia">CipSoft GmbH</a>.</p></details></section>
 <footer><a href="index.html">← Jason Roschmann</a><a href="projekte.html">Alle Projekte</a><a href="idle.html">Idle-Rollenspiel →</a></footer></main>
-<script src="realm.js?v=15"></script></body></html>
+<script src="realm.js?v=16"></script></body></html>

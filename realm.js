@@ -70,19 +70,21 @@ const refs=[
 ['Tibia · Szene 02','uPyv0l-7gIQAAAAd/tibia','https://tenor.com/view/tibia-gif-27600707'],
 ['Tibia · Szene 03','3bB1sEG8ex8AAAAd/tibia','https://tenor.com/view/tibia-gif-22073088']];
 let chosen=0,request=0;
-function display(){
+function display(){q("#video16").hidden=true;q("#video16").replaceChildren();
  const n=++request,photo=q('#scene15'),note=q('#note15'),source=q('#origin15');
  photo.hidden=true;photo.removeAttribute('src');source.hidden=chosen<0;
  all('#clips15 button').forEach((el,k)=>el.setAttribute('aria-pressed',chosen===k&&!paused));
- if(chosen<0||paused){note.textContent='Rookgaard · Referenzkarte 7.4';source.hidden=true;return}
- const [label,key,url]=refs[chosen];source.href=url;note.textContent='Spielszene wird geladen …';
- const img=new Image();img.referrerPolicy='no-referrer';setTimeout(()=>{if(n===request&&photo.hidden)note.textContent='Rookgaard · GIF bei Tenor öffnen'},4500);
+ if(chosen<0||paused){note.textContent='Referenzkarte · Tibia 7.4';source.hidden=true;return}
+ const [label,key,url]=refs[chosen];source.textContent='Tenor ↗';source.href=url;note.textContent='Spielszene wird geladen …';
+ const img=new Image();img.referrerPolicy='no-referrer';setTimeout(()=>{if(n===request&&photo.hidden)note.textContent='Karte · GIF bei Tenor öffnen'},4500);
  img.onload=()=>{if(n!==request)return;photo.referrerPolicy='no-referrer';photo.alt=label;photo.src=img.src;photo.hidden=false;note.textContent='Community-GIF · keine Empire-Aufnahme'};
- img.onerror=()=>{if(n===request)note.textContent='Rookgaard · GIF extern ansehen'};
+ img.onerror=()=>{if(n===request)note.textContent='Karte · GIF extern ansehen'};
  img.src='https://media1.tenor.com/m/'+key+'.gif'
 }
 all('#clips15 button').forEach((b,k)=>b.onclick=()=>{chosen=k;if(paused){paused=false;sync()}else display()});
-q('#still15').onclick=()=>{chosen=-1;display()};window.addEventListener('empire-motion',display);display();
+q('#still15').onclick=()=>{chosen=-1;display()};
+q('#movie16').onclick=()=>{chosen=-1;display();q('#video16').hidden=false;q('#video16').innerHTML='<iframe title="Tibia · Offizieller Trailer" allow="autoplay; fullscreen" src="https://www.youtube-nocookie.com/embed/OpAaLT_PTCU?autoplay=1"></iframe>';q('#note15').textContent='Originalspiel · CipSoft / YouTube';q('#origin15').hidden=false;q('#origin15').href='https://www.youtube.com/watch?v=OpAaLT_PTCU';q('#origin15').textContent='YouTube ↗'};
+window.addEventListener('empire-motion',display);display();
 const towns=window.territory15;
 const shuffle=a=>{let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 let route,r,points,hint,solved,results;
@@ -104,4 +106,29 @@ function show(){
 }
 q('#help15').onclick=()=>{if(solved)return;hint=true;q('#help15').hidden=true;q('#answer15').textContent='Ortsname mit '+route[r][0].length+' Zeichen, beginnt mit '+route[r][0][0]+'. '+route[r][4]+' Spawn-Gruppen.'};
 q('#reset15').onclick=restart;q('#next15').onclick=()=>{if(!solved)return;r++;show();q('#answers15 button')?.focus({preventScroll:true})};restart()
+})();
+;(()=>{
+const knight=q('#knight16');
+function ready(){if(knight.naturalWidth){knight.parentNode.classList.add('loaded');q('#artist16').textContent='Artwork © CipSoft'}else q('#artist16').textContent='Empire · Serverprojekt'}
+knight.onload=knight.onerror=ready;if(knight.complete)ready();
+let i=0;
+function city(n){
+ i=(n+9)%9;const [name,x,y,z,total,surface,kinds]=window.territory15[i],pin=q('.mini16 i');
+ const X=(x-31800)/16.2,Y=(y-31350)/16.2;
+ const row=q('.window14 img:first-child'),cross=q('.cross14');
+ const left=Math.max(-170,Math.min(0,50-2.7*X)),top=Math.max(-372.5,Math.min(0,50-4.725*Y));
+ row.style.left=left+'%';row.style.top=top+'%';row.style.transform='none';row.alt=name+' · Referenzkarte 7.4';
+ cross.style.left=(left+X*2.7)+'%';cross.style.top=(top+Y*4.725)+'%';
+ q('#place16').textContent=name;pin.style.left=(x-31800)/16.2+'%';pin.style.top=(y-31350)/16.2+'%';
+ q('#loc16').innerHTML='<strong>'+total+' Gruppen</strong><em style="--p:'+100*surface/total+'%"></em>'+surface+' an der Oberfläche<br>'+kinds.join('<br>');
+}
+q('#prev16').onclick=()=>{city(i-1);q('#still15').click()};q('#next16').onclick=()=>{city(i+1);q('#still15').click()};city(0);
+for(const a of all('.right16 a'))a.onclick=()=>all('#towns11 button')[i].click();
+all('#towns11 button').forEach((a,k)=>a.addEventListener('click',()=>city(k)));
+const big=q('#expand16'),viewer=q('#viewer15');
+function enlarge(on){viewer.classList.toggle('big',on);big.setAttribute('aria-pressed',on);big.textContent=on?'Schließen':'Vergrößern';for(const el of all('header,footer,main>section:not(#gate),#gate>.intro,#gate>.facts,.desk16>aside,.cmd16'))el.inert=on;big.focus({preventScroll:true})}
+big.onclick=()=>enlarge(!viewer.classList.contains('big'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('big'))enlarge(false)});
+q('#log16').onclick=()=>{if(viewer.classList.contains('big'))enlarge(false);q('#still15').click();location.hash='journal';q('#entries14 button').focus({preventScroll:true})};
+q('.cmd16 a:last-child').onclick=()=>q('#trailer12 details').open=true
 })();
