@@ -14,10 +14,10 @@ customElements.define('server-island',class extends HTMLElement{
   button:focus-visible{outline:2px solid white;outline-offset:3px}
   p{margin:0;flex:1 0 220px}small{color:#b6c4da;display:block;margin:0 4% 18px}
   @container(max-width:520px){header{font-size:10px}p{flex-basis:100%}button{font-size:13px}}
-  </style><section><header><span>✦ Interaktive Illustration</span>Quest / Wegsuche</header>
-  <canvas width="1100" height="690" role="img" aria-label="Zwei schwebende Inseln mit einer Brücke zwischen einem magischen Portal und einem goldenen Kristall"></canvas>
-  <footer><p role="status"></p><button>Brücke sperren</button><button>Pause</button></footer>
-  <small>Vom Portal zum Kristall. Eine Breitensuche prüft nach jeder Änderung alle begehbaren Nachbarfelder in vier Richtungen. Die Lichtspur zeigt den kürzesten Weg.</small></section>`;
+  svg{width:26px;height:26px;vertical-align:middle}canvas{cursor:crosshair;touch-action:manipulation}canvas:focus-visible{outline:2px solid #e1ff52;outline-offset:-3px}a{color:#acfdf4}footer{padding:10px 3%}footer button{padding:9px 13px}output{color:#ffe187}header{letter-spacing:0} </style><section><header><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M257.375 32.03C139.957 87.197 42.343 247.886 17.5 367.75c71.742 0 124.22 22.845 162.094 63.03l10.47-11.436c-28.06-28.873-64.935-52.446-113.564-75.906 26.142-65.033 66.028-163.458 116.72-169.188 19.835-2.243 41.05 9.735 64.155 43.438 72.33-120.27 141.014 38.54 180.875 125.75-47.687 25.854-84.5 49.463-112.97 78.718l9.25 10.406c37.335-39.758 89.657-64.812 162.72-64.812C467.784 249.384 377.24 90.37 257.375 32.03zm-79.72 243.314c-15.3-.083-26.405 6.436-26.405 16.656 0 12.58 16.834 26.038 37.594 30.063 20.76 4.024 37.594-2.92 37.594-15.5s-16.835-26.038-37.594-30.063c-3.893-.755-7.657-1.137-11.188-1.156zm156.345 0c-3.53.02-7.295.4-11.188 1.156-20.76 4.025-37.593 17.483-37.593 30.063 0 12.58 16.833 19.524 37.592 15.5 20.76-4.025 37.594-17.484 37.594-30.063 0-10.22-11.105-16.74-26.406-16.656z"/></svg> Runenwacht</span><output></output></header>
+  <canvas tabindex="0" width="1100" height="690" role="application" aria-label="Runenwacht. Mit Pfeiltasten oder WASD gehen, mit Zielhilfe die nächste Rune erreichen."></canvas>
+  <footer><p role="status"></p><button>Brücke sperren</button><button>Pause</button><button id="hint"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M258.396 21.375l-17.503 64.1c-1.133 2.452-1.782 5.172-1.782 8.05 0 10.634 8.62 19.256 19.255 19.256 10.634 0 19.256-8.62 19.256-19.255 0-.72-.045-1.426-.122-2.125h.022l-.05-.18c-.23-1.917-.737-3.746-1.488-5.45l-17.586-64.395zm118.21 31.494l-46.21 45.77c-6.03 3.254-10.126 9.626-10.126 16.956 0 10.633 8.622 19.254 19.255 19.254.668 0 1.327-.034 1.977-.1 7.608 5.175 14.85 11.125 21.6 17.875 57.872 57.872 57.87 151.418 0 209.29-6.75 6.747-13.99 12.694-21.594 17.868-.65-.066-1.308-.1-1.975-.1-10.634 0-19.256 8.623-19.256 19.256 0 7.006 3.757 13.12 9.352 16.49l46.694 46.252-18.545-70.55c6.468-4.81 12.67-10.137 18.536-16.003l6.608-6.61-.334-.332c3.252-3.637 6.305-7.388 9.183-11.23l71.057 18.68-51.63-52.126c6.54-15.08 10.757-30.926 12.636-46.996l70.61-19.282-70.56-19.267c-1.82-15.925-5.937-31.633-12.343-46.59l51.234-51.727-70.318 18.483c-4.842-6.536-10.22-12.8-16.144-18.723-5.794-5.794-11.916-11.063-18.298-15.824l18.587-70.717zm-236.307.005l17.112 65.107c.218 1.76.662 3.45 1.322 5.032l.153.582c-6.38 4.76-12.498 10.023-18.29 15.814-5.92 5.92-11.294 12.18-16.136 18.715L54.024 139.61l51.31 51.802c-6.41 14.945-10.535 30.64-12.376 46.553l-70.562 19.27L92.95 276.5c1.856 16.108 6.06 31.994 12.595 47.105l-51.574 52.07 70.952-18.648c4.722 6.312 9.94 12.368 15.676 18.102 5.815 5.814 11.96 11.102 18.367 15.876-1.004 2.215-1.613 4.646-1.707 7.213l-16.678 63.456 48.91-48.447-.037-.08c3.86-3.52 6.297-8.575 6.297-14.21 0-10.634-8.622-19.256-19.256-19.256-.395 0-.786.015-1.176.04-7.573-5.16-14.783-11.088-21.506-17.81-57.872-57.872-57.872-151.417 0-209.29 6.725-6.723 13.938-12.65 21.514-17.81.39.022.782.036 1.178.036 10.634 0 19.254-8.62 19.254-19.254 0-6.22-2.963-11.736-7.54-15.256L140.3 52.875zm127.436 89.87v49.02l33.602 19.292 46.18-25.045-79.782-43.268zm-18.69.312l-79.722 42.957 46.31 24.955 33.413-19.062v-48.85zM159.9 202.164v114.012l46.346-24.975v-64.063L159.9 202.164zm196.985.027l-46.342 25.134v63.7l46.342 25.136V202.19zm-98.367 5.83l-33.584 19.158v64.285l33.584 19.162 33.336-19.145v-64.318l-33.336-19.14zm43.082 99.416l-33.864 19.445v47.056l78.24-42.432-44.376-24.068zm-86.24.084l-44.495 23.976 78.182 42.127v-46.885L215.36 307.52zm43.005 94.234c-10.634 0-19.254 8.622-19.254 19.256 0 2.74.582 5.342 1.615 7.703l17.67 64.713 17.787-65.12c.57-1.39.965-2.86 1.197-4.388l.06-.23h-.026c.122-.878.207-1.767.207-2.678 0-10.634-8.62-19.256-19.255-19.256z"/></svg> Zielhilfe</button><button id="reset">Neustart</button></footer>
+  <small>Tippe auf die Runen oder gehe mit WASD und Pfeiltasten. Die Zielhilfe führt dich zum nächsten Objekt. Mit dem Brückenschalter kannst du die Wegsuche testen.</small><small>Eigene Browserquest · Symbole <a href="https://game-icons.net/1x1/lorc/hood.html">Hood</a> und <a href="https://game-icons.net/1x1/lorc/crystal-shine.html">Crystal Shine</a> von Lorc, farblich angepasst · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></small></section>`;
   const c=root.querySelector('canvas'),out=c.getContext('2d'),[bridge,pause]=root.querySelectorAll('button'),pref=matchMedia('(prefers-reduced-motion: reduce)');
   const layer=document.createElement('canvas');layer.width=1100;layer.height=690;
   let g=layer.getContext('2d'),seed=123,blocked=false,run=!pref.matches,visible=false,raf,last=0,t=0,path=[],visited=[],torches=[];
@@ -121,6 +121,78 @@ customElements.define('server-island',class extends HTMLElement{
    tower(tx+55,ty-15,.59);tower(tx,ty,.89);
    for(const [i,j] of trees)tree(...pos(i,j),.6+rnd()*.55);
   }
+  const msg=root.querySelector('p'),reset=root.querySelector('#reset'),score=root.querySelector('output');
+  const runes=['3,7','4,4'],dirs={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  let player=start,bag=new Set(),won=false,steps=0,route=[],timer,from,when=0;
+  const xy=k=>pos(...map.get(k));
+  function status(note=''){
+   score.textContent='✦ '+bag.size+'/2  ·  '+steps+(steps===1?' Schritt':' Schritte');
+   msg.textContent=note||(won?'Quest geschafft! Kristall geborgen in '+steps+' Schritten.':bag.size===2?'Brücke offen! Hol den goldenen Kristall.':'Sammle beide violetten Runen auf der linken Insel.');
+  }
+  function stop(){clearTimeout(timer);route=[]}
+  function restart(){stop();player=start;bag.clear();steps=0;won=false;blocked=true;from=null;solve();build();status();draw()}
+  function valid(k){return map.has(k)&&!obstacles.has(k)&&!(blocked&&k==='6,5')}
+  function step(k){
+   if(won)return;
+   if(k===goal&&bag.size<2){status('Der Kristall ist noch versiegelt. Sammle beide Runen.');return}
+   if(!valid(k)){status('Hier geht es nicht weiter. Wähle ein freies Feld.');return}
+   from=xy(player);when=performance.now();player=k;steps++;
+   if(runes.includes(k)&&!bag.has(k)){
+    bag.add(k);if(bag.size===2){blocked=false;solve();build()}
+   }
+   won=k===goal&&bag.size===2;status();draw();
+  }
+  function go(dest){
+   if(won)return;
+   stop();
+   if(dest===goal&&bag.size<2){status('Der Kristall ist versiegelt. Sammle erst beide Runen.');return}
+   const queue=[player],prev=new Map([[player,null]]);
+   for(let h=0;h<queue.length;h++){
+    const k=queue[h],[x,y]=map.get(k);
+    if(k===dest)break;
+    for(const [a,b] of Object.values(dirs)){const next=key(x+a,y+b);if(valid(next)&&!prev.has(next)){prev.set(next,k);queue.push(next)}}
+   }
+   if(!prev.has(dest)){status('Kein Weg dorthin. Tippe auf eine Rune oder ein freies Feld.');return}
+   for(let k=dest;k!==player;k=prev.get(k))route.unshift(k);
+   function walk(){if(route.length&&!won){step(route.shift());if(route.length)timer=setTimeout(walk,155)}}
+   walk()
+  }
+  c.onclick=e=>{
+   c.focus({preventScroll:true});const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*1100/r.width,y=(e.clientY-r.top)*690/r.height;
+   for(const k of [...runes.filter(k=>!bag.has(k)),goal]){
+    const [u,v]=xy(k);if(Math.hypot(u-x,v-30-y)<54){go(k);return}
+   }
+   const a=(x-515)/44,b=(y-138)/21;
+   go(key(Math.round((a+b)/2),Math.round((b-a)/2)))
+  };
+  c.onkeydown=e=>{
+   const d=dirs[e.key]||dirs[({w:'ArrowUp',a:'ArrowLeft',s:'ArrowDown',d:'ArrowRight'})[e.key.toLowerCase()]];
+   if(!d)return;e.preventDefault();stop();const [x,y]=map.get(player);step(key(x+d[0],y+d[1]))
+  };
+  reset.onclick=()=>{restart();c.focus({preventScroll:true})};
+  root.querySelector('#hint').onclick=()=>go(runes.find(k=>!bag.has(k))||goal);
+  function paintHero(){
+   for(const k of route)oval(...xy(k),5,3,'#e1ff52');
+   for(const k of runes)if(!bag.has(k)){
+    const [x,y]=xy(k),h=y-32+5*Math.sin(t*3);
+    glow(x,h,68,'#ed56ff');oval(x,y,30,12,'#ba74ff99');
+    poly([[x,h-32],[x+23,h],[x,h+26],[x-23,h]],'#ffddff');
+    poly([[x,h-24],[x+16,h],[x,h+17],[x-16,h]],'#8822e5');
+    oval(x,h,6,9,'white')
+   }
+   const p=run&&from?Math.min(1,(performance.now()-when)/145):1,[a,b]=xy(player);
+   const x=p===1?a:from[0]+(a-from[0])*p,y=(p===1?b:from[1]+(b-from[1])*p)-Math.sin(p*Math.PI)*9;
+   oval(x,y,24,9,'#06132399');glow(x,y-30,55,'#d7ff5f70');
+   for(let d of [-1,1])block(x+d*9,y-12,9,4,10,'#dc9a56','#4a3041','#261e37');
+   poly([[x,y-52],[x-25,y-9],[x+22,y-11]],'#fb475d','#611a48');
+   oval(x,y-40,21,21,'#ffd663');oval(x,y-40,17,17,'#162038');
+   for(let d of [-1,1])oval(x+d*6,y-39,3,5,'#adfff7');
+   poly([[x+14,y-20],[x+36,y-58],[x+35,y-39],[x+19,y-17]],'#efffff');
+   if(won){
+    for(let i=0;i<80;i++)oval((i*179)%1100,(i*53+t*95)%690,4,7,['#fd6','#9ff','#f8c'][i%3]);
+    g.fillStyle='#0a1126eb';g.fillRect(230,40,640,94);g.fillStyle='#e1ff52';g.textAlign='center';g.font='bold 46px monospace';g.fillText('✦ QUEST GESCHAFFT ✦',550,102)
+   }
+  }
   function draw(){
    g=out;g.drawImage(layer,0,0);
    for(let k=0;k<6;k++){
@@ -144,7 +216,7 @@ customElements.define('server-island',class extends HTMLElement{
    for(const [x,y] of torches){
     glow(x,y,34,'#ffb229bf');oval(x,y-4,5,8+2*Math.cos(t*9+x),'#ff7623');oval(x,y-3,3,5,'#fff291');
    }
-   if(!path.length)for(const [x,y] of visited)tile(x,y,6,3,'#ffbd8599');
+   
    const [px,py]=pos(1,6);
    glow(px,py-37,91,'#58eeffae');
    oval(px,py-38,35,48,'#292453');oval(px,py-38,30,43,'#53ffef');oval(px,py-38,26,39,'#146acb');
@@ -158,15 +230,7 @@ customElements.define('server-island',class extends HTMLElement{
    poly([[gx,h-32],[gx-18,h],[gx,h+27],[gx+18,h]],'#ffbd2d');
    poly([[gx,h-32],[gx-18,h],[gx+2,h+6]],'#ffffc0');
    poly([[gx,h+27],[gx+18,h],[gx+2,h+6]],'#ec6827');
-   if(path.length){
-    g.beginPath();path.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
-    g.strokeStyle='#e1ff52';g.lineWidth=4;g.setLineDash([8,6]);g.lineDashOffset=-t*22;g.stroke();g.setLineDash([]);
-    for(const [x,y] of path)oval(x,y,5,4,'#f9ffac');
-    const on=t*2.1%(path.length-1),k=Math.floor(on),v=on-k,x=path[k][0]*(1-v)+path[k+1][0]*v,y=path[k][1]*(1-v)+path[k+1][1]*v;
-    glow(x,y,28,'#edff42');oval(x,y,7,7,'white');
-   }else{
-    const [x,y]=pos(6,5);oval(x,y,20,20,'#eb3857');g.fillStyle='white';g.fillRect(x-12,y-3,24,6);
-   }
+   paintHero();
   }
   function tick(now){
    if(now-last>39){t+=Math.min(.08,(now-last)/1000);last=now;draw()}
@@ -176,15 +240,14 @@ customElements.define('server-island',class extends HTMLElement{
    cancelAnimationFrame(raf);pause.textContent=run?'Pause':'Abspielen';draw();
    if(visible&&run)raf=requestAnimationFrame(tick);
   }
-  bridge.onclick=()=>{blocked=!blocked;solve();build();draw()};
+  bridge.onclick=()=>{if(won)return;stop();if(player==='6,5'||player==='7,5'){status('Verlasse zuerst die Brücke.');return}blocked=!blocked;solve();build();draw()};
   pause.onclick=()=>{run=!run;sync()};
   const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()});
   const motion=e=>{run=e.type==='jr-motion'?e.detail:!pref.matches;sync()};
   this.attach=()=>{observer.observe(c);window.addEventListener('jr-motion',motion);pref.addEventListener('change',motion)};
   this.detach=()=>{observer.disconnect();cancelAnimationFrame(raf);window.removeEventListener('jr-motion',motion);pref.removeEventListener('change',motion)};
-  solve();build();sync();
+  restart();sync();
  }
  connectedCallback(){this.attach()}
  disconnectedCallback(){this.detach()}
 });
-
