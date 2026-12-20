@@ -105,3 +105,62 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(!paused)anime({targets:'main > .pagehead,main > section,main > .portal',opacity:[.3,1],translateY:[14,0],duration:260,easing:'easeOutCubic'});
 });
 })();
+;document.addEventListener('DOMContentLoaded',()=>{if(document.querySelector('.nextCase')){const js=document.createElement('script');js.src='cases20.js';document.body.append(js)}});
+(()=>{
+const css=document.createElement('style');css.textContent=`
+main{background:radial-gradient(ellipse 75% 460px at 85% 0,rgba(74,157,153,.11),transparent)}
+main :is(a,button,summary):focus-visible{outline:3px solid #dfff53;outline-offset:3px}
+main .feature,main .choices button{box-shadow:0 12px 30px #0003}
+main .choices button[aria-pressed=true]{outline:2px solid #e1ff52;outline-offset:2px}
+main .revenue11{background:linear-gradient(115deg,#18251d,#101617);border:1px solid #a7cf5555;border-radius:12px;padding:14px 18px}
+main .revenue11 strong{color:#e1ff52}
+main .revenue11 .range20{display:grid;grid-template-columns:47px 1fr auto;align-items:center;gap:8px;font:600 12px/1.6 Manrope,sans-serif;color:#eee;margin-top:3px;font-variant-numeric:tabular-nums}
+.range20 b{height:8px;border-radius:2px;background:linear-gradient(to right,#627077 20%,#cbd5da 20% 25%,#ffffff0d 25%);transform-origin:left}
+.range20:last-child b{background:linear-gradient(to right,#546d37 50%,#e1ff52 50%)}
+.range20 u{text-decoration:none;min-width:106px;text-align:right}
+.route20{margin:3% 4.5%;padding:clamp(16px,3vw,40px);background:#101617;border:1px solid #385051;border-radius:16px;clear:both;color:#f6f5ea}
+.route20 header{height:auto;position:static;padding:0;display:grid;grid-template-columns:1fr 30%;gap:16px;background:none;border:0}
+.route20 h3{font:800 clamp(22px,2.4vw,38px)/1.13 Manrope,sans-serif;letter-spacing:-.04em;margin:8px 0}
+.route20 small{font:600 12px/1.5 monospace;color:#91e4cd;letter-spacing:.05em}
+.route20 .signal{background:url(signal20.png) center/contain no-repeat;image-rendering:pixelated}
+.route20 .steps20{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.route20 button{cursor:pointer;background:#202b2c;color:#fff;border:1px solid #506060;border-radius:6px;padding:10px 14px;font:650 14px Manrope,sans-serif}
+.route20 button[aria-pressed=true]{color:#111;background:#e1ff52}
+.route20 .answer20{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid #354442;padding-top:20px}
+.route20 .answer20 p{font:500 16px/1.55 Manrope,sans-serif;color:#e0e9e9;margin:6px 0 12px;max-width:56ch}
+.route20 a{color:#e1ff52;font-weight:700;display:inline-block;padding:8px 0}
+#werdegang article{border-inline-start:2px solid #52652e;padding-left:22px;position:relative}
+#werdegang article:before{content:'';position:absolute;left:-6px;top:50%;width:10px;height:10px;background:#dfff53;border-radius:50%;box-shadow:0 0 16px #dbff5680}
+@keyframes rise20{from{transform:translateY(7px);opacity:.4}}
+@keyframes draw20{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:no-preference){
+body:not(.paused) .route20 .signal{background-image:url(signal20.gif)}
+body:not(.paused) .range20 b{animation:draw20 .85s ease-out}
+body:not(.paused) .answer20>div{animation:rise20 .3s ease-out}
+}
+@media(max-width:680px){.route20 .answer20{grid-template-columns:1fr;gap:6px}.route20 header{grid-template-columns:1fr}.route20 .signal{height:52px;background-position:left}.route20 button{flex:auto}.route20{margin:22px 4%}}
+`;document.head.append(css)
+function init(){
+const q=s=>document.querySelector(s),rev=q('.revenue11 em')
+if(rev)rev.outerHTML='<span class="range20">Vorher<b></b><u>4.000–5.000 €</u></span><span class="range20">Danach<b></b><u>10.000–20.000 €</u></span>'
+const cv=q('#werdegang .pathStrip'), home=q('.portal'),archive=q('.filters [data-filter="Commerce"]')?.closest('.pagehead')
+if(!cv&&!home&&!archive)return
+const root=document.createElement('div')
+root.className='route20'
+root.innerHTML='<header><div><small>'+ (cv?'VOM AUSSENDIENST ZUR ENTWICKLUNG':'ARBEITSPROBEN / JASON ROSCHMANN')+'</small><h3>'+(cv?'Was ich aus dem Vertrieb mitbringe':'Wie löse ich eine Kundenfrage?')+'</h3></div><div class="signal" aria-hidden="true"></div></header><div class="steps20" role="group" aria-label="Beispiel wählen"></div><div class="answer20" aria-live="polite"></div>'
+const examples=[
+['Shopify','„Welcher Duft passt zu mir?“','Im Verkauf frage ich zuerst nach Ausschlusskriterien. Wer ein alkoholfreies Parfum sucht, braucht diese Information vor der Beschreibung der Duftnoten.','128 Ratgeber, 60 Düfte','Bei Duftkumpels verknüpfte ich Beratung und Produkte über Shopify-Metafelder. So führt der Ratgeber direkt zur passenden Auswahl. Beim Wechsel auf den Laptop bleibt die Auswahl erhalten.','Kaufberatung ausprobieren','duftkumpels'],
+['KI im Vertrieb','„Was wissen wir über den Betrieb?“','Im B2B-Vertrieb prüfte ich zuerst die bestehenden Verträge. Heute trenne ich genauso sorgfältig belegte Angaben von Vermutungen, bevor ich ein Gespräch vorbereite.','Beispiel aus dem Handwerk','Ein Betrieb nennt Badsanierung als Leistung. Die KI kann daraus einen Website-Entwurf formulieren. Ob er einen Notdienst anbietet, bleibt eine Rückfrage. Genau diese Grenze prüfe ich vor der Übergabe.','Drei Branchen testen','akquise'],
+['Webentwicklung','„Wie bekomme ich mehr passende Anfragen?“','Bei über 100 Kundenwebsites außerhalb von Shopify reichte meine Arbeit vom Briefing bis zur Übergabe. Eine meiner ersten Fragen ist, was der Betrieb für ein Angebot wissen muss.','Beispiel für ein Anfrageformular','Für eine Renovierung helfen Ort, Fläche und Wunschtermin. Ein Pflichtfeld für das genaue Budget kann dagegen Interessenten ausschließen, die gerade erst Preise vergleichen. Als Erfolg würde ich den Anteil verwertbarer Anfragen messen.','Website-Projekte ansehen','websites']
+]
+const nav=root.querySelector('.steps20'),out=root.querySelector('.answer20')
+examples.forEach(([label,a,b,c,d,e,f],i)=>{
+const btn=document.createElement('button');btn.type='button';btn.textContent=label;nav.append(btn)
+btn.onclick=()=>{for(const t of nav.children)t.setAttribute('aria-pressed',String(t===btn))
+out.innerHTML='<div><small>'+a+'</small><p>'+b+'</p></div><div><small>'+c+'</small><p>'+d+'</p><a href="'+f+'.html">'+e+' ↗</a></div>'}
+})
+nav.firstChild.click()
+if(archive)archive.before(root);else (cv||q('.impact')||home).after(root)
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()
+})();

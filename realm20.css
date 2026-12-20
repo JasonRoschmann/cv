@@ -1,0 +1,31 @@
+/* Forged brass and blue slate */
+body#top{
+ --grain:repeating-linear-gradient(128deg,#fff1 0 1px,transparent 1px 5px),repeating-linear-gradient(42deg,#0002 0 2px,transparent 2px 6px);
+ --stone:var(--grain),linear-gradient(112deg,#404750,#313941 65%,#343941);
+ --edge:inset 1px 1px #99968b,inset -2px -2px #191919,0 0 0 1px #0e0e11,0 2px 4px #0006;
+ --well:inset 2px 2px #101214,inset -1px -1px #717270;
+ --stud:radial-gradient(circle,#ffe1a1 0 1px,#996329 1px 3px,#211714 3px 4px,transparent 4px);
+ background:var(--grain),#171e23
+}
+#top header,#top footer{background:var(--grain),linear-gradient(#454851,#23272d);border-bottom:2px solid #93774f}
+#empire #gate .intro{isolation:isolate;position:relative;overflow:hidden;background:#111b26;box-shadow:inset 0 0 0 1px #ad8957,0 0 0 2px #181613}
+#horizon20{position:absolute;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated;pointer-events:none}
+#gate .intro::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09131bd9,transparent 49%,#06111a99),linear-gradient(0deg,#0006,transparent);z-index:-1}
+#empire #gate .summary16{background:#09111dda;border:1px solid #9a8358;box-shadow:0 0 0 2px #0b0f16;padding:10px 14px}
+#empire #gate h1{color:#ffdc81;text-shadow:0 -1px #fff3b3,2px 3px #8e431d,3px 6px #101011,0 3px 13px #000}
+#empire .desk16{background:#0e151b;box-shadow:0 0 0 1px #957142,inset 0 0 0 2px #070d13}
+#empire .title14,#empire>section:not(#gate)>h2,#trailer12 summary,#empire .bar18,#empire .head19{
+ background:var(--stud) left 3px center/11px 11px no-repeat,var(--stud) right 3px center/11px 11px no-repeat,linear-gradient(#754126,#552d22 49%,#42241c 51%,#30201e);
+ color:#ffe6a5;padding-inline:18px;box-shadow:inset 0 1px #d5ab73,inset 0 -2px #301512,0 0 0 1px #100e0d
+}
+#top header a,#top header button,#empire #viewer15 button,#empire .cmd16 a,#empire .right16 button,#empire #towns11 button{
+ background:linear-gradient(#565e65,#444c57 48%,#39414c 50%,#313941);
+ border-color:#121211;box-shadow:inset 1px 1px #999fa3,inset -1px -1px #1a1f26
+}
+#empire .cmd16 a{color:#ffe7b0}
+#empire .cmd16 a:hover,#empire #viewer15 button:hover,#top header a.active,#empire #viewer15 button[aria-pressed=true],#empire .right16 button:hover{
+ color:#fff1b1!important;background:linear-gradient(#50331d,#815630)!important;box-shadow:inset 0 0 0 1px #ecc16d,inset 0 0 12px #291a0d!important
+}
+#empire .window14{border:2px solid #957139;box-shadow:0 0 0 2px #110f0d,0 2px 6px #0009}
+#top :focus-visible{outline:2px solid #ffdc81;outline-offset:1px}
+@media(max-width:760px){#empire #gate .intro{padding-top:46px}#empire #gate .summary16{margin-top:8px;padding:8px}#empire .title14{font-size:13px}}
