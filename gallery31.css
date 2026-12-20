@@ -1,0 +1,15 @@
+#top #empire #world28 #art28{aspect-ratio:1.55;height:auto;max-height:72vh;background:#101319 url(atlas.webp) center/cover no-repeat;overflow:hidden}
+#top #world28 #art28 #image28{background:#0b0c0d;display:block;position:static;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+#top #world28 #art28 #image28[hidden],#legend28[hidden]{display:none!important}
+#top #empire #world28 #art28.zoom31{overflow:auto;overscroll-behavior:contain}
+#top #world28 #art28.zoom31 #image28{width:max(155%,900px);max-width:none;height:auto;max-height:none;object-fit:initial}
+#top #mode30:disabled{opacity:.55;cursor:default}
+#world28 .source28 a{white-space:nowrap}
+#top #world28 .brand28{margin-bottom:5px}
+#top #world28 .brand28 h1{font-size:clamp(22px,2.1vw,32px)}
+#top #world28 .source28{font:12px/1.35 Verdana;gap:8px}
+#top #world28 .source28 a,#top #mode30{padding:9px 7px}
+#top #world28 .viewport28{align-self:start}
+#top #world28 .machine28{align-content:start}
+#top #world28 #keys28 button[aria-pressed=true]{color:#ffdc91;background:#4e3822}
+@media(max-width:600px){#top #empire #world28 #art28{aspect-ratio:1.38}#top #world28 .source28 span{order:-1;flex:1 0 100%}#top #world28 .source28{gap:3px}#top #world28 .source28 a{margin-left:auto}}
