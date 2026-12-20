@@ -69,8 +69,29 @@ const refs=[
 ['Magic Wall','u5UGA5cOog0AAAAd/tibia-magic-wall','https://tenor.com/view/tibia-magic-wall-sudden-death-sd-bless-gif-14845032'],
 ['Tibia · Szene 02','uPyv0l-7gIQAAAAd/tibia','https://tenor.com/view/tibia-gif-27600707'],
 ['Tibia · Szene 03','3bB1sEG8ex8AAAAd/tibia','https://tenor.com/view/tibia-gif-22073088']];
-let chosen=0,request=0;
-function display(){q("#video16").hidden=true;q("#video16").replaceChildren();
+let chosen=-1,request=0;
+const plates=[["docs/screenshots/rookgaard-oracle.png","Rookgaard","Das Orakel","NPC-Dialoge"],["docs/screenshots/draconia-island.png","Draconia","Die Insel","Kartenwerkzeuge"],["docs/screenshots/draconia.png","Pyramide","Draconia · obere Ebene","Questwege"],["docs/screenshots/banshee-queen.png","Ghostlands","Queen of the Banshees","NPC-Dialoge"],["docs/screenshots/banshee-seals.png","Siegel","Banshee Quest · sieben Siegel","Questwege"],["docs/screenshots/ornamented-shield.png","Plains of Havoc","Krendoraks Höhle","Beute und Raids"]],primary='https://raw.githubusercontent.com/Ethaan/mintwall/263b5b0b01b689861ebe3c13a605e6badd1ed3ee/',backup='https://cdn.jsdelivr.net/gh/Ethaan/mintwall@263b5b0b01b689861ebe3c13a605e6badd1ed3ee/';
+const plate=q('#ref17'),caption=q('#caption17'),tabs=all('.strip17 button');
+function loadImage17(img,path,failed){
+ img.classList.remove('decoded17');img.onload=()=>{if(img.naturalWidth)img.classList.add('decoded17')};
+ if(img.complete&&img.naturalWidth)img.onload();
+ img.onerror=()=>{if(img.src===primary+path){img.src=backup+path}else{img.onerror=null;failed()}};
+ if(img.complete&&!img.naturalWidth)img.onerror()
+}
+tabs.forEach((b,k)=>{const thumb=b.querySelector('img');loadImage17(thumb,plates[k][0],()=>thumb.hidden=true);b.onclick=()=>select17(k)});
+function select17(index){
+ chosen=-1;display();
+ const [path,place,label,topic]=plates[index];
+ q('#name17').textContent=place+' · '+label;
+ caption.hidden=false;plate.hidden=false;plate.alt=place+' · '+label+' / Mintwall';
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ const note=q('#note15');note.textContent='Client-Referenz von Mintwall · keine Empire-Aufnahme';
+ const link=q('#origin15');link.hidden=false;link.textContent='Empire: '+topic+' ↓';link.href='#journal';link.removeAttribute('target');
+ link.onclick=()=>{if(q('#viewer15').classList.contains('big'))q('#expand16').click();all('#entries14 button').find(b=>b.textContent.includes(topic))?.click()};
+ plate.onerror=null;plate.src=primary+path;const currentRequest=request;setTimeout(()=>{if(request===currentRequest&&!plate.hidden&&!plate.classList.contains('decoded17'))note.textContent='Karte sichtbar · Referenzbild lädt extern'},3500);
+ loadImage17(plate,path,()=>{plate.hidden=true;caption.hidden=true;note.textContent='Kartenansicht · Referenzbild bei Mintwall öffnen';link.href='https://github.com/Ethaan/mintwall/blob/263b5b0b01b689861ebe3c13a605e6badd1ed3ee/'+path;link.target='_blank';link.textContent='Bild ↗';link.onclick=null})
+}
+function display(){plate.hidden=true;caption.hidden=true;tabs.forEach(b=>b.setAttribute("aria-pressed","false"));plate.onerror=null;q("#origin15").onclick=null;q("#origin15").target="_blank";q("#video16").hidden=true;q("#video16").replaceChildren();
  const n=++request,photo=q('#scene15'),note=q('#note15'),source=q('#origin15');
  photo.hidden=true;photo.removeAttribute('src');source.hidden=chosen<0;
  all('#clips15 button').forEach((el,k)=>el.setAttribute('aria-pressed',chosen===k&&!paused));
@@ -84,7 +105,7 @@ function display(){q("#video16").hidden=true;q("#video16").replaceChildren();
 all('#clips15 button').forEach((b,k)=>b.onclick=()=>{chosen=k;if(paused){paused=false;sync()}else display()});
 q('#still15').onclick=()=>{chosen=-1;display()};
 q('#movie16').onclick=()=>{chosen=-1;display();q('#video16').hidden=false;q('#video16').innerHTML='<iframe title="Tibia · Offizieller Trailer" allow="autoplay; fullscreen" src="https://www.youtube-nocookie.com/embed/OpAaLT_PTCU?autoplay=1"></iframe>';q('#note15').textContent='Originalspiel · CipSoft / YouTube';q('#origin15').hidden=false;q('#origin15').href='https://www.youtube.com/watch?v=OpAaLT_PTCU';q('#origin15').textContent='YouTube ↗'};
-window.addEventListener('empire-motion',display);display();
+window.addEventListener('empire-motion',()=>{if(plate.hidden)display()});select17(0);
 const towns=window.territory15;
 const shuffle=a=>{let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 let route,r,points,hint,solved,results;
@@ -126,7 +147,7 @@ q('#prev16').onclick=()=>{city(i-1);q('#still15').click()};q('#next16').onclick=
 for(const a of all('.right16 a'))a.onclick=()=>all('#towns11 button')[i].click();
 all('#towns11 button').forEach((a,k)=>a.addEventListener('click',()=>city(k)));
 const big=q('#expand16'),viewer=q('#viewer15');
-function enlarge(on){viewer.classList.toggle('big',on);big.setAttribute('aria-pressed',on);big.textContent=on?'Schließen':'Vergrößern';for(const el of all('header,footer,main>section:not(#gate),#gate>.intro,#gate>.facts,.desk16>aside,.cmd16'))el.inert=on;big.focus({preventScroll:true})}
+function enlarge(on){viewer.classList.toggle('big',on);big.setAttribute('aria-pressed',on);big.textContent=on?'Schließen':'Großansicht';for(const el of all('header,footer,main>section:not(#gate),#gate>.intro,#gate>.facts,.desk16>aside,.cmd16'))el.inert=on;big.focus({preventScroll:true})}
 big.onclick=()=>enlarge(!viewer.classList.contains('big'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('big'))enlarge(false)});
 q('#log16').onclick=()=>{if(viewer.classList.contains('big'))enlarge(false);q('#still15').click();location.hash='journal';q('#entries14 button').focus({preventScroll:true})};
