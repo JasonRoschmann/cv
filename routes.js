@@ -200,3 +200,46 @@ host.style.position='relative';host.insertAdjacentHTML('beforeend','<i class="se
 const icon=document.querySelector('nav a[data-to=tibia] img')
 if(icon){const motion=()=>icon.src=document.body.classList.contains('paused')||matchMedia('(prefers-reduced-motion: reduce)').matches?'crest19.png':'crest19.gif';motion();window.addEventListener('jr-motion',motion)}
 });
+;document.addEventListener('DOMContentLoaded',()=>{
+const panel=document.querySelector('#explorer'),dock=document.querySelector('.dock')
+if(!panel||!dock)return
+const css=document.createElement('style');css.textContent=`
+#explorer{background:linear-gradient(165deg,#19242a 0,#11151c 220px,#101319);overscroll-behavior:contain}
+#explorer .identity{border-bottom:1px solid #ffffff16;padding-bottom:15px}
+#explorer nav a{position:relative;min-height:37px;transition:background .18s,color .18s}
+#explorer nav a[aria-current]{background:linear-gradient(100deg,#dfff5226,#dfff5205);border-radius:3px 9px 9px 3px}
+#explorer nav a[aria-current]:after{content:'';margin-left:auto;width:6px;height:6px;border-radius:50%;background:#dfff52;box-shadow:0 0 9px #dfff52aa}
+#explorer nav a:hover{color:white;background:#ffffff10}
+#explorer summary{letter-spacing:.11em}
+#explorer .launch24{margin:8px 8px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#explorer .launch24 a{background:#121820;position:relative;overflow:hidden;border-radius:9px;border:1px solid #ffffff24;display:flex;align-items:end;isolation:isolate;padding:8px;color:white;font:700 12px Manrope,sans-serif;min-height:68px}
+.launch24 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.launch24 a:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 8%,#050910ed 98%);z-index:-1}
+#explorer .launch24 a:hover{border-color:#dfff52}
+#explorer :focus-visible,.dock :focus-visible{outline:2px solid #dfff52;outline-offset:-2px}
+@keyframes enter24{from{transform:translateX(-10px);opacity:.2}}
+@media(max-width:1000px){
+body .dock{background:#121820f7;box-shadow:0 -8px 30px #0005;border-top:1px solid #39444b;padding-inline:4px}
+body .dock a,body .dock button{border-radius:14px;min-height:48px;justify-content:center;position:relative}
+body .dock [aria-current]{background:#dfff5214;color:#e1ff52}
+body .dock [aria-current]:before{content:'';position:absolute;top:0;width:22px;height:2px;background:#dfff52}
+body .dock button{background:#dfff52;color:#121820;max-width:62px;font-weight:700}
+body #explorer nav a{min-height:44px}
+body #explorer .launch24 a{min-height:88px;font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+body:not(.paused) #explorer nav a :is(img,svg),body:not(.paused) .launch24 img{transition:transform .28s ease}
+body:not(.paused) #explorer nav a:hover :is(img,svg){transform:translateX(2px) scale(1.13)}
+body:not(.paused) .launch24 a:hover img{transform:scale(1.1)}
+body.drawer:not(.paused) #explorer nav a{animation:enter24 .24s both;animation-delay:var(--delay24)}
+}`;document.head.append(css)
+panel.querySelector('.identity')?.insertAdjacentHTML('afterend','<div class="launch24"><a href="duftkumpels.html"><img alt="" src="hamburg.webp" data-motion="shop.gif">Shopify ↗</a><a href="akquise.html"><img alt="" src="pipeline.webp" data-motion="sales.gif">KI-Demo ↗</a></div>')
+panel.querySelectorAll('nav a').forEach((a,i)=>a.style.setProperty('--delay24',Math.min(i,8)*24+'ms'))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+for(const img of panel.querySelectorAll('.launch24 img')){
+ const poster=img.getAttribute('src');let visible=false
+ const update=()=>{const src=visible&&!document.hidden&&!document.body.classList.contains('paused')&&!reduced.matches&&!navigator.connection?.saveData?img.dataset.motion:poster;if(img.getAttribute('src')!==src)img.src=src}
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(img)
+ window.addEventListener('jr-motion',update);document.addEventListener('visibilitychange',update);reduced.addEventListener('change',update)
+}
+})
