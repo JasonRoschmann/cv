@@ -267,3 +267,12 @@ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).obs
 window.addEventListener('jr-motion',update);document.addEventListener('visibilitychange',update);reduced.addEventListener('change',update)
 }
 })
+;document.addEventListener('DOMContentLoaded',()=>{
+if(document.querySelector('.portal'))document.querySelectorAll('#explorer a[data-to="tibia"]').forEach(a=>a.remove())
+const dock=document.querySelector('.dock')
+if(!dock)return
+const chat=dock.querySelector('[data-to=chat]')
+if(chat){chat.href='lebenslauf.html';chat.dataset.to='werdegang';chat.innerHTML='<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h10l4 4v14H5Z M9 9h4M9 13h7M9 17h5"/></svg>Vita';chat.removeAttribute('aria-current');if(document.body.dataset.page==='werdegang')chat.setAttribute('aria-current','page')}
+const style=document.createElement('style');style.textContent='@media(max-width:1000px){body .dock{border-radius:18px 18px 0 0;border:1px solid #ffffff24;background:linear-gradient(160deg,#1d2730f7,#0f141afc);backdrop-filter:blur(15px)}body .dock [aria-current]{background:linear-gradient(#e1ff5224,transparent)}body .dock button{border-radius:16px;box-shadow:0 0 20px #deff5524}}@media(prefers-reduced-motion:no-preference){body:not(.paused) .dock :is(a,button):active .ic{transform:translateY(-3px) scale(1.13)}body:not(.paused) .dock .ic{transition:transform .18s ease}}'
+document.head.append(style)
+})
