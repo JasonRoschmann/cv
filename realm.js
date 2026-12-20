@@ -1,6 +1,6 @@
 const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],media=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=media.matches;
-function sync(){document.body.classList.toggle('still',paused);q('#fx').textContent=paused?'▶ Motion':'Ⅱ Motion';q('#chart13').hidden=paused;document.getAnimations().forEach(a=>{if(paused&&a.effect?.target?.closest('#journal,.wirePath,#atlas10'))a.finish()});q('#chart13').style.display=paused?'none':'block';q('#still13').hidden=!paused;window.dispatchEvent(new Event("empire-motion"))}
+function sync(){document.body.classList.toggle('still',paused);q('#fx').textContent=paused?'▶ Motion':'Ⅱ Motion';q('#chart13').hidden=paused;for(const img of all('#scan19,#mini19'))img.src=paused?'radar19.png':'radar19.gif';document.getAnimations().forEach(a=>{if(paused&&a.effect?.target?.closest('#journal,.wirePath,#atlas10'))a.finish()});q('#chart13').style.display=paused?'none':'block';q('#still13').hidden=!paused;window.dispatchEvent(new Event("empire-motion"))}
 media.onchange=()=>{paused=media.matches;sync()};q('#fx').onclick=()=>{paused=!paused;sync()};sync();
 q('#full').hidden=!document.fullscreenEnabled;q('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{q('#full').hidden=true}};
 document.onfullscreenchange=()=>q('#full').textContent=document.fullscreenElement?'Verlassen':'Vollbild';
@@ -88,7 +88,7 @@ function select17(index){
  const note=q('#note15');note.textContent='Client-Referenz von Mintwall · keine Empire-Aufnahme';
  const link=q('#origin15');link.hidden=false;link.textContent='Empire: '+topic+' ↓';link.href='#journal';link.removeAttribute('target');
  link.onclick=()=>{if(q('#viewer15').classList.contains('big'))q('#expand16').click();all('#entries14 button').find(b=>b.textContent.includes(topic))?.click()};
- plate.onerror=null;plate.src=primary+path;const currentRequest=request;setTimeout(()=>{if(request===currentRequest&&!plate.hidden&&!plate.classList.contains('decoded17'))note.textContent='Karte sichtbar · Referenzbild lädt extern'},3500);
+ plate.onerror=null;plate.src=primary+path;const currentRequest=request;setTimeout(()=>{if(request===currentRequest&&!plate.hidden&&!plate.classList.contains('decoded17'))note.textContent='Referenzbild lädt · Karte bleibt sichtbar'},3500);
  loadImage17(plate,path,()=>{plate.hidden=true;caption.hidden=true;note.textContent='Kartenansicht · Referenzbild bei Mintwall öffnen';link.href='https://github.com/Ethaan/mintwall/blob/263b5b0b01b689861ebe3c13a605e6badd1ed3ee/'+path;link.target='_blank';link.textContent='Bild ↗';link.onclick=null})
 }
 function display(){plate.hidden=true;caption.hidden=true;tabs.forEach(b=>b.setAttribute("aria-pressed","false"));plate.onerror=null;q("#origin15").onclick=null;q("#origin15").target="_blank";q("#video16").hidden=true;q("#video16").replaceChildren();
@@ -170,4 +170,33 @@ window.addEventListener('hashchange',()=>unfold(document.getElementById(location
 for(const link of all('.strip17 button'))link.addEventListener('click',()=>q('#event18').textContent='Bildarchiv · '+link.title+' · Referenz von Mintwall');
 q('#still15').addEventListener('click',()=>q('#event18').textContent='Karte · '+q('#place16').textContent);
 q('#movie16').addEventListener('click',()=>q('#event18').textContent='Tibia · Offizieller Trailer von CipSoft')
+})();
+;(()=>{
+const rows=[
+ ['Karte','Rookgaard','Tempel als Startpunkt festgelegt.'],
+ ['Wegsuche','6 Ebenen','93.961 erreichbare Felder ermittelt.'],
+ ['Questtest','13 / 14','Platzierungen nach Sichtprüfung zurückgenommen.'],
+ ['NPC-Dialoge','9 NPCs','11 Korrekturen an den Antworten.'],
+ ['Beute','Drache','Life Crystal im Spiel gefunden.'],
+ ['Ehre','131 → 231','Rang der Testfigur von Exemplar auf Legend gestiegen.']
+];
+const list=q('#events19'),btn=q('#review19');
+let pointer=0,auto=!paused,timer,inView=false;
+function paint(){
+ list.replaceChildren();
+ for(const [i,[name,tag,copy]] of rows.entries()){
+  const b=document.createElement('button');b.setAttribute('aria-pressed',pointer===i);
+  b.innerHTML='<span>'+String(i+1).padStart(2,'0')+' / '+name+'</span><b>'+tag+'</b><span>'+copy+'</span>';
+  b.onclick=()=>{pointer=i;auto=false;paint();list.children[i].focus({preventScroll:true});schedule()};list.append(b)
+ }
+}
+function schedule(){
+ clearTimeout(timer);
+ btn.textContent=paused?'Weiter →':auto?'Ⅱ Ablauf anhalten':'▶ Ablauf starten';
+ if(!auto||paused||!inView||document.hidden)return;
+ timer=setTimeout(()=>{if(!list.contains(document.activeElement)){pointer=(pointer+1)%rows.length;paint()}schedule()},3100)
+}
+btn.onclick=()=>{if(paused){pointer=(pointer+1)%rows.length;paint()}else auto=!auto;schedule()};
+window.addEventListener('empire-motion',schedule);document.addEventListener('visibilitychange',schedule);
+new IntersectionObserver(([e])=>{inView=e.isIntersecting;schedule()}).observe(list);paint();schedule()
 })();
