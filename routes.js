@@ -167,7 +167,7 @@ for(const t of nav.children)t.setAttribute('aria-pressed',String(t===btn))
 out.innerHTML='<div><small>'+a+'</small><p>'+b+'</p></div><div><small>'+c+'</small><p>'+d+'</p><a href="'+f+'.html">'+e+' ↗</a></div>'}
 })
 nav.firstChild.click()
-if(archive)(q(".archive")||archive).after(root);else (cv||q('.proof23')||q('.impact')||home).after(root)
+if(archive)(q(".archive")||archive).after(root);else (cv?.closest("section")?.querySelector("article:last-of-type")||cv||q('.proof23')||q('.impact')||home).after(root)
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()
 })();
@@ -241,5 +241,29 @@ for(const img of panel.querySelectorAll('.launch24 img')){
  const update=()=>{const src=visible&&!document.hidden&&!document.body.classList.contains('paused')&&!reduced.matches&&!navigator.connection?.saveData?img.dataset.motion:poster;if(img.getAttribute('src')!==src)img.src=src}
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(img)
  window.addEventListener('jr-motion',update);document.addEventListener('visibilitychange',update);reduced.addEventListener('change',update)
+}
+})
+;document.addEventListener('DOMContentLoaded',()=>{
+const panel=document.querySelector('#explorer .launch24')
+const headings=[...document.querySelectorAll('main h2,main .reels10 h3,main .route20 h3,main .pathStrip')].filter(el=>!el.closest('[hidden],dialog,.profile25')&&el.textContent.trim())
+if(panel&&headings.length){
+const list=document.createElement('details');list.className='chapters25'
+list.innerHTML='<summary>Auf dieser Seite <span>＋</span></summary>'
+headings.forEach((el,i)=>{
+if(!el.id)el.id='chapter25-'+i
+const a=document.createElement('a');a.textContent=el.textContent.trim();a.href='#'+encodeURIComponent(el.id)
+a.onclick=e=>{e.preventDefault();if(document.body.classList.contains('drawer'))document.getElementById('menuToggle').click()
+el.style.scrollMarginTop='112px';el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'start'});history.replaceState(null,'',a.hash)}
+list.append(a)})
+panel.after(list)
+const style=document.createElement('style');style.textContent='#explorer .chapters25{background:#1b222a;border:1px solid #ffffff20;border-radius:10px;margin:6px 8px 12px}#explorer .chapters25 summary{display:flex;justify-content:space-between;align-items:center;font:700 12px Manrope,sans-serif;letter-spacing:0;text-transform:none;color:#bceee1;padding:12px;cursor:pointer}#explorer .chapters25[open] span{transform:rotate(45deg)}#explorer .chapters25 a{display:block;font:500 13px/1.45 Manrope,sans-serif;padding:11px;color:#eff4ed;border-top:1px solid #fff1;overflow-wrap:anywhere}#explorer .chapters25 a:hover{color:#deff55;background:#fff1}'
+document.head.append(style)
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+for(const img of document.querySelectorAll('[data-anim25]')){
+const poster=img.getAttribute('src');let visible=false
+const update=()=>{const src=visible&&!document.hidden&&!document.body.classList.contains('paused')&&!reduced.matches&&!navigator.connection?.saveData?img.dataset.anim25:poster;if(img.getAttribute('src')!==src)img.src=src}
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(img)
+window.addEventListener('jr-motion',update);document.addEventListener('visibilitychange',update);reduced.addEventListener('change',update)
 }
 })

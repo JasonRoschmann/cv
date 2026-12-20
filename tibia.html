@@ -3,19 +3,13 @@
 <title>Empire Tibia 7.4 · Privater Server von Jason Roschmann</title>
 <meta name="description" content="Jason Roschmann dokumentiert seinen spielbaren Tibia-Privatserver. Kartenanalyse, NPC-Dialoge, Lua-Spielregeln und Tests mit OTClient.">
 <meta property="og:image" content="https://jasonroschmann.github.io/cv/atlas.webp">
-<link rel="icon" href="crest19.png"><link rel="stylesheet" href="realm.css?v=19"><link rel="preload" href="pixel.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="realm20.css"><style>#gate .intro h1{display:flex;align-items:center;gap:.12em;font-size:clamp(23px,3.8vw,68px)}.crest21{background:center/contain no-repeat url(crest19.png);width:1.44em;height:1.15em;image-rendering:pixelated;flex:none}@media(prefers-reduced-motion:no-preference){body:not(.still) .crest21{background-image:url(crest19.gif)}}@media(max-width:760px){#gate .intro h1{font-size:clamp(21px,6.6vw,42px)}}</style><link rel="stylesheet" href="gameplay24.css"></head>
+<link rel="icon" href="crest19.png"><link rel="stylesheet" href="realm.css?v=19"><link rel="preload" href="pixel.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="realm20.css"><style>#gate .intro h1{display:flex;align-items:center;gap:.12em;font-size:clamp(23px,3.8vw,68px)}.crest21{background:center/contain no-repeat url(crest19.png);width:1.44em;height:1.15em;image-rendering:pixelated;flex:none}@media(prefers-reduced-motion:no-preference){body:not(.still) .crest21{background-image:url(crest19.gif)}}@media(max-width:760px){#gate .intro h1{font-size:clamp(21px,6.6vw,42px)}}</style><link rel="stylesheet" href="gameplay24.css"><link rel="stylesheet" href="empire25.css"></head>
 <body id="top">
 <header><a href="projekte.html"><span class="crest21" aria-hidden="true" style="display:inline-block;vertical-align:middle;width:2em;height:1.55em"></span> Portfolio</a><nav id="explorer" aria-label="Projektkapitel"><a href="#gate">Projekt</a><a href="#quest15">Rätsel</a><a href="#journal">Tests</a><a href="#atlas10">Karte</a><a href="#guild">Lua</a><a href="#tech">Server</a></nav><button id="pin18" aria-pressed="true">Leiste</button><button id="fx">Ⅱ Motion</button><button id="full">Vollbild</button></header>
 <main id="empire">
 <section id="gate">
 <div class="intro"><div><small>Jason Roschmann / Serverentwicklung</small><h1><span class="crest21" aria-hidden="true"></span>Empire Tibia</h1></div><div class="summary16"><div class="status14"><i></i>Im privaten Testbetrieb spielbar · 2026</div><p>Ich habe einen privaten Server nach dem Vorbild von Tibia 7.4 aufgebaut. Ich habe die Beute von zehn Monstern überarbeitet, Questwege geprüft und das Mentorensystem in Lua entwickelt.</p></div></div>
-<div id="gameplay24">
-<div class="player24"><button id="play24" type="button" aria-label="Annihilator Quest auf YouTube laden und abspielen"><span>▶</span> Gameplay laden</button></div>
-<div class="txt24"><small>TIBICAM · ANTICA / TIBIA 7.4</small><h2>The Annihilator Quest</h2>
-<p>Haxnoto und sein Team kämpfen auf Antica. Die Aufnahme zeigt das Spiel, an dem ich mich für Empire orientiert habe. Meine eigenen Tests dokumentieren, wie ich Wege, Dialoge und Beute auf dem Privatserver geprüft habe.</p>
-<div><a href="#journal">Meine Spieltests ↓</a> <a href="#guild">Lua-Regeln ↓</a></div>
-<small>Externe Aufnahme von TibiCam. Erst beim Laden verbindet sich die Seite mit YouTube. <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z8Z_b-SdzVk">Auf YouTube ansehen ↗</a></small></div></div>
-<div class="desk16">
+<div class="quests25"><a href="#desk25"><i style="--column:33.33%" class="pixel19"></i>Karte</a><a href="#journal"><i style="--column:16.67%" class="pixel19"></i>Tests</a><a href="#gameplay24"><i style="--column:100%" class="pixel19"></i>Questvideo</a></div><div class="desk16" id="desk25">
 <aside class="left16"><div class="box16"><div class="title14"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
   <path d="M4 2h16v2H4zM2 4h2v10H2zm18 0h2v10h-2zM4 14h2v2H4zm2 2h2v2H6zm4 4h4v2h-4zm10-6h-2v2h2zm-2 2h-2v2h2zm-2 2h-2v2h2zm-6 0H8v2h2z"/>
 </svg>
@@ -48,7 +42,13 @@
 <span>Server</span></a><a href="#trailer12"><i class="pixel19" aria-hidden="true" style="--column:100%"></i>
 <span>Originalspiel</span></a></div>
 </div>
-<div class="status18"><a href="#journal">Protokoll ↗</a><span>Empire / Projektlog</span>　<output id="event18">Karte geladen · Rookgaard</output></div><div class="replay19"><div class="head19"><strong>Empire · Testarchiv</strong><button id="review19">▶ Ablauf starten</button></div><div class="rows19"><div id="events19"></div><div id="extra19"><small>Spawn-Radar · Referenzkarte 7.4</small><img id="mini19" alt="Spawn-Gruppen · Gold markiert die Oberfläche, Blau die anderen Ebenen" src="radar19.png"></div></div><small>Rekonstruktion aus Projektnotizen · keine Live-Verbindung</small></div><div class="facts"><a href="#journal"><b>93.961</b>erreichbare Felder</a><a href="#journal"><b>6.333</b>interaktive Objekte im Scan</a><a href="#guild"><b>+10 %</b>Gruppenbonus in Lua</a></div></section>
+<div class="status18"><a href="#journal">Protokoll ↗</a><span>Empire / Projektlog</span>　<output id="event18">Karte geladen · Rookgaard</output></div><div class="replay19"><div class="head19"><strong>Empire · Testarchiv</strong><button id="review19">▶ Ablauf starten</button></div><div class="rows19"><div id="events19"></div><div id="extra19"><small>Spawn-Radar · Referenzkarte 7.4</small><img id="mini19" alt="Spawn-Gruppen · Gold markiert die Oberfläche, Blau die anderen Ebenen" src="radar19.png"></div></div><small>Rekonstruktion aus Projektnotizen · keine Live-Verbindung</small></div><div class="facts"><a href="#journal"><b>93.961</b>erreichbare Felder</a><a href="#journal"><b>6.333</b>interaktive Objekte im Scan</a><a href="#guild"><b>+10 %</b>Gruppenbonus in Lua</a></div><div id="gameplay24">
+<div class="player24"><button id="play24" type="button" aria-label="Annihilator Quest auf YouTube laden und abspielen"><span>▶</span> Gameplay laden</button></div>
+<div class="txt24"><small>TIBICAM · ANTICA / TIBIA 7.4</small><h2>The Annihilator Quest</h2>
+<p>Haxnoto und sein Team kämpfen auf Antica. Die Aufnahme zeigt das Spiel, an dem ich mich für Empire orientiert habe. Meine eigenen Tests dokumentieren, wie ich Wege, Dialoge und Beute auf dem Privatserver geprüft habe.</p>
+<div><a href="#journal">Meine Spieltests ↓</a> <a href="#guild">Lua-Regeln ↓</a></div>
+<small>Externe Aufnahme von TibiCam. Erst beim Laden verbindet sich die Seite mit YouTube. <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z8Z_b-SdzVk">Auf YouTube ansehen ↗</a></small></div></div>
+</section>
 <section id="quest15"><small>Spielbare Datenanalyse / Tibia 7.4</small><h2>Auf den Spuren der Monster</h2><p>Erkennst du den Ort an den drei häufigsten Monstern? In jeder Runde stammen die Hinweise aus den Spawn-Daten im Umkreis von 80 Feldern. Ein zusätzlicher Hinweis kostet einen Punkt.</p><div class="game15 frame"><div class="title14"><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
   <path d="M4 2h2v20H4z"/>
   <path d="M4 4h16v2H4zm12 2h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zM4 12h16v2H4z"/>

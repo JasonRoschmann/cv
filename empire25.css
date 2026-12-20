@@ -1,0 +1,21 @@
+#empire .quests25{display:none}
+#empire :is(#gameplay24,#desk25){scroll-margin-top:115px}
+#empire #gameplay24{margin-block:24px}
+#empire #gameplay24 h2{font-family:inherit;font-weight:bold}
+#empire .quests25 a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;color:#ffe09a;background:var(--stone);box-shadow:var(--edge);font:bold 12px Verdana;text-decoration:none}
+#empire .quests25 a:active{box-shadow:var(--well)}
+#empire :is(.quests25,.cmd16) .pixel19{image-rendering:pixelated}
+#empire .facts a{background:var(--stone);box-shadow:var(--edge);border-radius:0}
+#empire .facts a b{color:#ffdc91;text-shadow:1px 2px #141015}
+#empire #gameplay24 .player24{border:3px ridge #ab864a}
+@media(max-width:850px){
+#empire .quests25{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:4px;margin:8px 0}
+#empire .quests25 .pixel19{width:24px;height:24px;flex:none}
+#empire #gate .intro{padding-top:20px}
+#empire #gate .intro .summary16 p{font-size:13px;line-height:1.45}
+#empire #gate .intro h1{font-size:clamp(20px,6.5vw,36px);margin:10px 0}
+#empire #gate .intro small{font-size:11px}
+#empire #gate .desk16>.cmd16{grid-row:auto}
+#empire #gameplay24 .txt24{display:flex;flex-direction:column}
+#empire #gameplay24 .txt24 a{line-height:1.55}
+}
