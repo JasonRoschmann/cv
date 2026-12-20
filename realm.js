@@ -1,10 +1,10 @@
 const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],media=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=media.matches;
-function sync(){document.body.classList.toggle('still',paused);q('#fx').textContent=paused?'▶ Motion':'Ⅱ Motion';q('#chart13').hidden=paused;document.getAnimations().forEach(a=>{if(paused&&a.effect?.target?.closest('#journal,.wirePath,#atlas10'))a.finish()});q('#chart13').style.display=paused?'none':'block';q('#still13').hidden=!paused}
+function sync(){document.body.classList.toggle('still',paused);q('#fx').textContent=paused?'▶ Motion':'Ⅱ Motion';q('#chart13').hidden=paused;document.getAnimations().forEach(a=>{if(paused&&a.effect?.target?.closest('#journal,.wirePath,#atlas10'))a.finish()});q('#chart13').style.display=paused?'none':'block';q('#still13').hidden=!paused;window.dispatchEvent(new Event("empire-motion"))}
 media.onchange=()=>{paused=media.matches;sync()};q('#fx').onclick=()=>{paused=!paused;sync()};sync();
 q('#full').hidden=!document.fullscreenEnabled;q('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{q('#full').hidden=true}};
 document.onfullscreenchange=()=>q('#full').textContent=document.fullscreenElement?'Verlassen':'Vollbild';
-;(()=>{const towns=[["Rookgaard",32097,32219,7,172,39,["Rat","Spider","Bug"]],["Thais",32369,32241,7,92,32,["Rat","Orc","Minotaur"]],["Carlin",32360,31782,7,73,27,["Bug","Troll","Spider"]],["Kazordoon",32649,31925,11,188,27,["Dwarf Soldier","Dwarf","Rotworm"]],["Ab'Dendriel",32732,31634,7,164,13,["Ghoul","Skeleton","Troll"]],["Edron",33217,31814,8,81,28,["Rotworm","Poison Spider","Deer"]],["Darashia",33213,32454,1,85,15,["Rotworm","Wasp","Scarab"]],["Venore",32957,32076,7,60,5,["Rotworm","Snake","Rat"]],["Ankrahmun",33194,32853,8,364,4,["Mummy","Scarab","Larva"]]],nav=document.querySelector('#towns11'),pin=document.querySelector('.map11 i'),read=document.querySelector('#read11');
+;(()=>{const towns=window.territory15=[["Rookgaard",32097,32219,7,172,39,["Rat","Spider","Bug"]],["Thais",32369,32241,7,92,32,["Rat","Orc","Minotaur"]],["Carlin",32360,31782,7,73,27,["Bug","Troll","Spider"]],["Kazordoon",32649,31925,11,188,27,["Dwarf Soldier","Dwarf","Rotworm"]],["Ab'Dendriel",32732,31634,7,164,13,["Ghoul","Skeleton","Troll"]],["Edron",33217,31814,8,81,28,["Rotworm","Poison Spider","Deer"]],["Darashia",33213,32454,1,85,15,["Rotworm","Wasp","Scarab"]],["Venore",32957,32076,7,60,5,["Rotworm","Snake","Rat"]],["Ankrahmun",33194,32853,8,364,4,["Mummy","Scarab","Larva"]]],nav=document.querySelector('#towns11'),pin=document.querySelector('.map11 i'),read=document.querySelector('#read11');
 towns.forEach(([name,x,y,z,total,surface,kinds])=>{
 const btn=document.createElement('button');btn.textContent=name;nav.append(btn);btn.onclick=()=>{
  for(const b of nav.children)b.setAttribute('aria-pressed',btn===b);
@@ -63,3 +63,45 @@ reports.forEach(([name,tag,title,first,second,ref],i)=>{
   if(!paused){article.animate([{opacity:.55,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});all('.meter14 i').forEach((el,k)=>el.animate([{opacity:0},{opacity:1}],{duration:120,delay:k*42,fill:'backwards'}))}
  }
 });list14.firstChild.click();
+
+;(()=>{
+const refs=[
+['Magic Wall','u5UGA5cOog0AAAAd/tibia-magic-wall','https://tenor.com/view/tibia-magic-wall-sudden-death-sd-bless-gif-14845032'],
+['Tibia · Szene 02','uPyv0l-7gIQAAAAd/tibia','https://tenor.com/view/tibia-gif-27600707'],
+['Tibia · Szene 03','3bB1sEG8ex8AAAAd/tibia','https://tenor.com/view/tibia-gif-22073088']];
+let chosen=0,request=0;
+function display(){
+ const n=++request,photo=q('#scene15'),note=q('#note15'),source=q('#origin15');
+ photo.hidden=true;photo.removeAttribute('src');source.hidden=chosen<0;
+ all('#clips15 button').forEach((el,k)=>el.setAttribute('aria-pressed',chosen===k&&!paused));
+ if(chosen<0||paused){note.textContent='Rookgaard · Referenzkarte 7.4';source.hidden=true;return}
+ const [label,key,url]=refs[chosen];source.href=url;note.textContent='Spielszene wird geladen …';
+ const img=new Image();img.referrerPolicy='no-referrer';setTimeout(()=>{if(n===request&&photo.hidden)note.textContent='Rookgaard · GIF bei Tenor öffnen'},4500);
+ img.onload=()=>{if(n!==request)return;photo.referrerPolicy='no-referrer';photo.alt=label;photo.src=img.src;photo.hidden=false;note.textContent='Community-GIF · keine Empire-Aufnahme'};
+ img.onerror=()=>{if(n===request)note.textContent='Rookgaard · GIF extern ansehen'};
+ img.src='https://media1.tenor.com/m/'+key+'.gif'
+}
+all('#clips15 button').forEach((b,k)=>b.onclick=()=>{chosen=k;if(paused){paused=false;sync()}else display()});
+q('#still15').onclick=()=>{chosen=-1;display()};window.addEventListener('empire-motion',display);display();
+const towns=window.territory15;
+const shuffle=a=>{let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+let route,r,points,hint,solved,results;
+function restart(){route=shuffle(towns);r=points=0;results=[];show()}
+function score(){q('#step15').textContent='Ort '+Math.min(9,r+1)+' / 9';q('#points15').textContent=points+' / 18 Punkte';q('#track15').innerHTML=route.map((_,i)=>'<i class="'+(results[i]===undefined?(i===r?'now':''):results[i]?'ok':'miss')+'"></i>').join('')}
+function show(){
+ solved=hint=false;score();q('#answers15').replaceChildren();q('#answer15').textContent='';q('#next15').hidden=true;q('#help15').hidden=false;
+ if(r===9){q('#monsters15').textContent='Spurensuche abgeschlossen';q('#answer15').textContent=results.filter(Boolean).length+' von 9 Orten erkannt. '+points+' Punkte.';q('#help15').hidden=true;q('#reset15').focus({preventScroll:true});return}
+ const city=route[r];q('#monsters15').textContent=city[6].join(' · ');
+ const group=shuffle([city,...shuffle(towns.filter(t=>t!==city)).slice(0,2)]);
+ group.forEach(t=>{const b=document.createElement('button');b.textContent=t[0];q('#answers15').append(b);
+ b.onclick=()=>{
+ if(solved)return;solved=true;const correct=t===city;results.push(correct);points+=correct?(hint?1:2):0;score();
+ all('#answers15 button').forEach((a,i)=>{a.disabled=true;if(group[i]===city)a.classList.add('ok');else if(a===b)a.classList.add('miss')});
+ q('#answer15').textContent=(correct?'Richtig! ':'Gesucht war ')+city[0]+' · '+city[4]+' Gruppen, davon '+city[5]+' an der Oberfläche.';
+ q('#help15').hidden=true;q('#next15').hidden=false;q('#next15').textContent=r===8?'Ergebnis →':'Nächster Ort →';q('#next15').focus({preventScroll:true})
+ }});
+ if(!paused)q('#monsters15').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,easing:'steps(5)'})
+}
+q('#help15').onclick=()=>{if(solved)return;hint=true;q('#help15').hidden=true;q('#answer15').textContent='Ortsname mit '+route[r][0].length+' Zeichen, beginnt mit '+route[r][0][0]+'. '+route[r][4]+' Spawn-Gruppen.'};
+q('#reset15').onclick=restart;q('#next15').onclick=()=>{if(!solved)return;r++;show();q('#answers15 button')?.focus({preventScroll:true})};restart()
+})();
