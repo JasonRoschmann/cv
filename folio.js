@@ -53,15 +53,15 @@ dial.addEventListener('input',()=>manual=true);
 const reel=new IntersectionObserver(entries=>{
  if(!entries[0].isIntersecting)return;
  reel.disconnect();
- if(paused||!motion.matches||manual||navigator.connection?.saveData)return;
+ if(paused||manual||navigator.connection?.saveData)return;
  let n=21;
  function play(){
- if(paused||manual||!motion.matches||document.hidden)return;
+ if(paused||manual||document.hidden)return;
  n+=2;
  if(n>42)return;
  const image=new Image();
  image.onload=()=>{
- if(paused||manual||!motion.matches)return;
+ if(paused||manual)return;
  el('frame').src=image.src;
  dial.value=n;
  el('num').textContent=(n+1)+' / 43';
