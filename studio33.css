@@ -1,0 +1,73 @@
+#content .business33,#content .workshop33{margin:4.5%;color:#f5f6ef;font:500 16px/1.55 Manrope,sans-serif;scroll-margin-top:110px}
+#content .business33{--accent:#92f2d6;position:relative;border:1px solid #394e52;padding:clamp(16px,2.4vw,36px);background:radial-gradient(ellipse at 93% 20%,#26595254,transparent 58%),linear-gradient(130deg,#171f25,#11161e);border-radius:24px;margin-top:8px;overflow:hidden}
+#content .business33[data-kind="1"]{--accent:#c5abff}#content .business33[data-kind="2"]{--accent:#ffe1a0}#content .business33[data-kind="3"]{--accent:#ffba97}
+#content :is(.business33,.workshop33) small{display:block;color:var(--accent,#cce969);font:600 11px/1.55 monospace;letter-spacing:.075em}
+#content :is(.business33,.workshop33) h2{font:800 clamp(28px,3.3vw,56px)/1.08 Manrope,sans-serif;letter-spacing:-.055em;margin:10px 0 0;text-wrap:balance}
+.jobs33,.switch33{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
+#content :is(.jobs33,.switch33) button,#content .flip33{border:1px solid #ffffff30;color:#e3e7ed;background:#ffffff06;cursor:pointer;padding:11px 15px;border-radius:9px;font:700 14px Manrope,sans-serif;transition:background .2s}
+#content :is(.jobs33,.switch33) button:hover{border-color:var(--accent)}
+#content :is(.jobs33,.switch33) button[aria-pressed=true],#content .flip33{background:var(--accent);border-color:transparent;color:#0b1417}
+.console33,.pair33{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.console33{align-items:center;gap:4%;border-top:1px solid #ffffff24;padding-top:24px}
+#content :is(.bizcopy33,.case33) h3{margin:10px 0;font:800 clamp(22px,2.2vw,38px)/1.18 Manrope,sans-serif;letter-spacing:-.04em}
+#content :is(.bizcopy33,.copy33,.intro33,.result33) p{font:500 16px/1.58 Manrope,sans-serif;color:#cdd5de;margin:10px 0 18px;max-width:56ch}
+#content .bizcopy33 .metric33{border-left:2px solid var(--accent);padding-left:14px;font-size:14px}
+#content :is(.case33,.bizcopy33) a{font:700 15px Manrope,sans-serif;color:var(--accent);display:inline-block;padding-block:9px}
+.bizvisual33{background:radial-gradient(#fff1 1px,transparent 1px) 0 0/17px 17px,#0b1117;border:1px solid #fff3;box-shadow:0 12px 35px #0003;border-radius:16px;padding:18px}
+.bar33{display:flex;align-items:center;gap:5px;font:12px monospace;color:#c1cbd4}.bar33 i{width:7px;height:7px;background:#54606e;border-radius:50%}.bar33 i:first-child{background:var(--accent)}.bar33 span{margin-left:auto}
+.path33{display:flex;justify-content:space-between;margin:20px 0;gap:12px}
+.path33 span{flex:1;min-width:0;position:relative;border:1px solid #ffffff29;background:#171e27;border-radius:8px;padding:10px 1px;text-align:center;font:700 13px Manrope,sans-serif}
+.path33 b{display:block;color:var(--accent);font:11px monospace;margin:0 0 5px}
+.path33 span+span:before{content:'';position:absolute;left:-14px;top:50%;width:13px;height:2px;background:var(--accent)}
+.result33{padding:14px;border:1px solid #ffffff20;background:#141e25;border-radius:9px}
+.result33 strong{color:#ffd39e} [data-ready="1"] .result33 strong{color:var(--accent)}
+#content .result33 p{margin:5px 0;font-size:14px}
+#content .flip33{margin-top:12px;width:100%;justify-content:center}
+.support33 label{display:block;margin:14px 0 5px;font-size:13px}
+.support33 select{width:100%;background:#151f26;color:#fafbf8;padding:10px;border:1px solid #81959e;border-radius:6px;font-size:15px}
+.support33 p{font-size:12px;color:#aab8c5;margin:8px 0 0}
+.intro33{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:62px 0 22px}
+#content .intro33 p{max-width:40ch;margin:0}
+#content .case33{--accent:#ffd398;display:flex;flex-direction:column;align-items:stretch;color:#f7f6ee;border:1px solid #ffffff26;background:#171b20;padding:0;overflow:hidden;border-radius:20px}
+#content .case33[data-area=ai]{--accent:#8ff0d6}
+.art33{position:relative;display:grid;place-items:center;aspect-ratio:1.75;overflow:hidden;background:radial-gradient(ellipse at 67% 36%,#214344,#08131f)}
+.art33 :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge33{position:absolute;top:14px;left:14px;font:600 10px monospace;letter-spacing:.06em;background:#070a10dc;color:var(--accent);padding:7px 10px;border-radius:5px}
+.phone33,.run33{position:relative;display:grid;gap:6px;width:61%;background:#11161de8;padding:16px;box-shadow:0 18px 36px #0005;border:1px solid #fff3;backdrop-filter:blur(16px);border-radius:14px;margin-top:28px}
+.phone33{justify-self:start;margin-left:6%;width:52%;color:#252117;background:#fff9eedf}
+#content .art33 strong{font:800 clamp(16px,1.4vw,25px)/1.15 Manrope,sans-serif;overflow-wrap:anywhere}
+.art33 span,.art33 em{font:700 11px/1.3 Manrope,sans-serif}.run33 em{color:var(--accent)}
+.body33{padding:clamp(15px,2vw,30px);display:flex;flex-direction:column;flex:1}
+.copy33{flex:1}.switch33 button{flex:auto}
+@keyframes show33{from{opacity:.35;transform:translateY(7px)}}@keyframes pulse33{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) :is(.bizcopy33,.result33,.copy33)>*{animation:show33 .28s ease-out}body:not(.paused) .path33 span+span:before{animation:pulse33 1.7s ease-out infinite;transform-origin:left}}
+@media(max-width:1150px){#content :is(.jobs33,.switch33) button{padding:9px;font-size:13px}.phone33,.run33{padding:10px}}
+@media(max-width:920px){.console33,.pair33{grid-template-columns:1fr;gap:18px}.intro33{display:block;margin-top:36px}#content .intro33 p{margin-top:12px}.jobs33 button{flex:auto}.art33{max-height:350px}.bizvisual33{padding:12px}}
+@media(max-width:510px){.path33 span{font-size:11px}.path33{gap:7px}.path33 span+span:before{width:7px;left:-8px}.bar33{font-size:10px}.bar33 i{width:5px;height:5px}.art33{aspect-ratio:1.42}.run33,.phone33{width:73%}.switch33{gap:4px}#content .switch33 button{padding:10px 5px;font-size:12px}.jobs33{gap:4px}#content .business33{padding:12px}.bizvisual33{padding:9px}.support33 select{font-size:14px}.result33{padding:10px}}
+
+.business33{overflow-anchor:none}
+.bizvisual33{display:flex;flex-direction:column}.support33{order:-1}.bar33{order:-2}
+#content .business33 :is(button,select){scroll-margin-block:125px 105px}
+#content .business33 .result33{min-height:145px}
+#content .business33 .support33 p{margin:4px 0}
+#content .business33 .bizcopy33 p{font-size:15px}
+#content .business33 .flip33{transform:none!important;transition:none!important}
+@media(max-width:920px){.bizvisual33{order:-1}.path33{margin:10px 0}#content .business33 .result33{min-height:160px}#content .business33 .result33 p{line-height:1.45}#content .business33 .support33 label{margin-top:7px}.jobs33{margin:12px 0}.console33{padding-top:12px}.business33 .metric33{font-size:13px!important}}
+
+body main .portal{background:radial-gradient(ellipse at 86% 36%,#362c28,#11151b 61%,#0b1115 100%)}
+body main .portal .bio .revenue11{border:1px solid #d5ef6638;border-radius:15px;margin-bottom:8px;display:flex;flex-direction:column;align-items:stretch}
+.portal .bio .lead33{display:grid;grid-template-columns:1fr 30%;align-items:center;gap:8px;padding:14px 18px;background:linear-gradient(115deg,#11292a,#101617 80%);border:1px solid #8ce2d041;border-radius:15px;margin:0 0 16px}
+.portal .bio .lead33 :is(small,strong,span){display:block}
+.portal .bio .lead33 small{font:600 10px/1.35 monospace;color:#91efdd;letter-spacing:.065em}
+.portal .bio .lead33 strong{font:800 clamp(16px,1.42vw,24px)/1.22 Manrope,sans-serif;letter-spacing:-.03em;color:#e3fcf6;margin:6px 0}
+.portal .bio .lead33 span{font:500 12px/1.45 Manrope,sans-serif;color:#c2d7d4}
+.lead33 i{width:100%;aspect-ratio:1.75;background:center/contain no-repeat url(signal20.png);image-rendering:pixelated}
+.portal .bio .lead33:is(:hover,:focus-visible){border-color:#91efdd}
+.portal .bio .actions{display:flex;flex-wrap:wrap;gap:14px}
+.portal .bio .actions .line{font:700 14px Manrope,sans-serif;color:#91efdd}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) .lead33 i{background-image:url(signal20.gif)}}
+@media(max-width:1100px){.portal .bio .lead33{padding:12px;grid-template-columns:1fr 24%}.portal .bio .actions{gap:10px}.portal .bio .actions .line{font-size:12px}}
+@media(max-width:740px){body main .portal .bio .revenue11{margin-bottom:8px}.portal .bio .lead33{margin-bottom:12px}.portal .bio .lead33 small{font-size:9px}}
+@media(max-width:370px){.portal .bio .actions .line{font-size:11px}}
+
+.portal .bio .revenue11>strong,.portal .bio .revenue11>span:not(.range20){display:block;white-space:normal}

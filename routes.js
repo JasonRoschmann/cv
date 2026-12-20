@@ -144,7 +144,7 @@ function init(){
 const q=s=>document.querySelector(s),rev=q('.revenue11 em')
 if(rev)rev.outerHTML='<span class="range20">Vorher<b></b><u>4.000–5.000 €</u></span><span class="range20">Danach<b></b><u>10.000–20.000 €</u></span>'
 const cv=q('#werdegang .pathStrip'), home=q('.portal'),archive=q('.filters [data-filter="Commerce"]')?.closest('.pagehead')
-if(!cv&&!home&&!archive)return
+if(home||(!cv&&!archive))return
 const root=document.createElement('div')
 root.className='route20'
 root.innerHTML='<header><div><small>'+ (cv?'VOM AUSSENDIENST ZUR ENTWICKLUNG':'ARBEITSPROBEN / JASON ROSCHMANN')+'</small><h3>'+(cv?'Was ich aus dem Vertrieb mitbringe':'Wie löse ich eine Kundenfrage?')+'</h3></div><div class="signal" aria-hidden="true"></div></header><div class="steps20" role="group" aria-label="Beispiel wählen"></div><div class="answer20" aria-live="polite"></div>'
@@ -275,4 +275,11 @@ const chat=dock.querySelector('[data-to=chat]')
 if(chat){chat.href='lebenslauf.html';chat.dataset.to='werdegang';chat.innerHTML='<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h10l4 4v14H5Z M9 9h4M9 13h7M9 17h5"/></svg>Vita';chat.removeAttribute('aria-current');if(document.body.dataset.page==='werdegang')chat.setAttribute('aria-current','page')}
 const style=document.createElement('style');style.textContent='@media(max-width:1000px){body .dock{border-radius:18px 18px 0 0;border:1px solid #ffffff24;background:linear-gradient(160deg,#1d2730f7,#0f141afc);backdrop-filter:blur(15px)}body .dock [aria-current]{background:linear-gradient(#e1ff5224,transparent)}body .dock button{border-radius:16px;box-shadow:0 0 20px #deff5524}}@media(prefers-reduced-motion:no-preference){body:not(.paused) .dock :is(a,button):active .ic{transform:translateY(-3px) scale(1.13)}body:not(.paused) .dock .ic{transition:transform .18s ease}}'
 document.head.append(style)
+})
+;document.addEventListener('DOMContentLoaded',()=>{
+const slug=location.pathname.split('/').pop().split('.')[0].toLowerCase()
+const load33=name=>{const s=document.createElement('script');s.src=name+'.js';document.body.append(s)}
+load33('shell33')
+if(['akquise','knowledge-factory','jokersystems'].includes(slug))load33('ai33')
+if(['duftkumpels','atopicv','seo','pim'].includes(slug))load33('shop33')
 })
