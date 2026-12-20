@@ -139,3 +139,15 @@ function applyMotion(){
 el('pause').onclick=()=>{paused=!paused;applyMotion()};
 motion.addEventListener('change',()=>{paused=!motion.matches;applyMotion()});
 draw();applyMotion();
+
+const clubVideo=document.querySelector('.clubfront video');
+let playingArea=false;
+function syncClub(){
+ const animate=playingArea&&!paused&&!document.hidden&&!navigator.connection?.saveData;
+ if(animate)clubVideo.play().catch(()=>{});else clubVideo.pause();
+ el('mascot').src=animate?'community.gif':'club-icon.webp';
+}
+new IntersectionObserver(([entry])=>{playingArea=entry.isIntersecting;syncClub()},{threshold:.1}).observe(clubVideo);
+document.addEventListener('visibilitychange',syncClub);
+el('pause').addEventListener('click',syncClub);
+motion.addEventListener('change',syncClub);
