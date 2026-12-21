@@ -1,17 +1,5 @@
 (()=>{
 if(current==='duftblick'){
-const photos=[['dk-gold.webp','Parfumöle am Strand'],['dk-hamburg.webp','Flakon in der Speicherstadt'],['dk-strand.webp','Parfumöl vor dem Meer'],['showcase/duftreise.webp','Shopansicht der Duftreise']];
-let index=0;
-function slide(delta){
- index=(index+delta+photos.length)%photos.length;
- const img=el('shot');
- [img.src,img.alt]=photos[index];
- el('counter').textContent='0'+(index+1)+' / 04';
- document.querySelectorAll(".thumbs button").forEach((btn,i)=>btn.setAttribute("aria-pressed",i===index));
- if(!paused)img.animate([{opacity:.35},{opacity:1}],{duration:300,easing:'ease-out'});
-}
-el('prev').onclick=()=>slide(-1);
-el('next').onclick=()=>slide(1);
 function plot(views){
  const data=views?[9526,15170,17413,19935,24972,50933,52612]:[400,511,575,947,975,1212,1376];
  el('growth').textContent=views?'+452 % Impressionen':'+244 % Klicks';
@@ -28,7 +16,6 @@ el('cost').oninput=function(){
  el('result').textContent=cpa+' € maximaler CPA · '+Math.round(10000/cpa).toLocaleString('de-DE')+' % Netto-ROAS';
 };
 
-document.querySelectorAll('.thumbs button').forEach((btn,i)=>btn.onclick=()=>slide(i-index));
 
 }
 if(current==='at-video'){

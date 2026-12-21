@@ -2,9 +2,9 @@
 const slug=location.pathname.split('/').pop().split('.')[0].toLowerCase()
 const cases={
 duftkumpels:['#ffce87','Shopify · Verfügbarkeit','Wenn der Lieblingsduft fehlt','Ich habe Alternativen und eine Warteliste in den Shop eingebaut. Wechsle den Lagerstatus und prüfe, welche Entscheidung der Shop jetzt ermöglichen sollte.','Beispielansicht · keine Live-Bestände',[
-['Auf Lager','dk-gold.webp','01 / Sofort erhältlich','In den Warenkorb','Der Duft ist verfügbar','Die Kaufaktion gehört direkt zur gewählten Variante. Nach der Auswahl sollte sofort erkennbar sein, welche Duftart im Warenkorb landet.'],
-['Vergriffen','dk-strand.webp','02 / Warteliste','Bei Verfügbarkeit erinnern','Genau dieser Duft zählt','Wer auf einen bestimmten Duft wartet, braucht eine Benachrichtigung für die richtige Variante. Ohne bestätigten Liefertermin vermeide ich ein konkretes Datum.'],
-['Alternative','dk-hamburg.webp','03 / Andere Düfte','Ähnliche Düfte prüfen','Die Duftfamilie zählt','Für die Alternative prüfe ich zuerst die gewünschte Anwendung. Ein alkoholhaltiges Spray wäre für jemanden, der alkoholfreies Öl sucht, selbst bei ähnlichen Duftnoten ungeeignet.']]],
+['Auf Lager','','01 / Sofort erhältlich','In den Warenkorb','Der Duft ist verfügbar','Die Kaufaktion gehört direkt zur gewählten Variante. Nach der Auswahl sollte sofort erkennbar sein, welche Duftart im Warenkorb landet.'],
+['Vergriffen','','02 / Warteliste','Bei Verfügbarkeit erinnern','Genau dieser Duft zählt','Wer auf einen bestimmten Duft wartet, braucht eine Benachrichtigung für die richtige Variante. Ohne bestätigten Liefertermin vermeide ich ein konkretes Datum.'],
+['Alternative','','03 / Andere Düfte','Ähnliche Düfte prüfen','Die Duftfamilie zählt','Für die Alternative prüfe ich zuerst die gewünschte Anwendung. Ein alkoholhaltiges Spray wäre für jemanden, der alkoholfreies Öl sucht, selbst bei ähnlichen Duftnoten ungeeignet.']]],
 atopicv:['#eac6a0','Shopify Liquid · Konzeption','Ein Serum, drei Bausteine','Für AtopicV habe ich zwölf Liquid-Abschnitte konzipiert. Diese Auswahl zeigt, welche Inhalte die Redaktion unabhängig voneinander pflegen könnte.','Layoutstudie · unveröffentlichter Entwurf',[
 ['Produkt','serum-cover.webp','01 / Hero','AtopicV Serum','Das Produkt erkennen','Der Flakon gibt sofort Orientierung. Ich würde das Motiv auf kleinen Bildschirmen am Etikett ausrichten und für das erste sichtbare Produktbild einen eigenen mobilen Ausschnitt hinterlegen.'],
 ['Rezeptur','serum-001.jpg','02 / Inhaltsstoffe','4 Wirkstoffkarten','Vergleichbare Informationen','Ein wiederholbarer Block pro Wirkstoff hält Name, Kurztext und Bild zusammen. Die Redaktion kann die Reihenfolge ändern, ohne die Zuordnung der Texte zu verlieren.'],
@@ -14,9 +14,9 @@ pim:['#8de3c8','Produktdaten · Importprüfung','Was bedeutet ein leeres Feld?',
 ['Leerer Text','serum-001.jpg','02 / Leere Zeichenfolge','Name = „“','Überschreiben stoppen','Ein vorhandener Schlüssel mit leerem Inhalt kann einen Namen löschen. Die Redaktion sollte diese Änderung separat sehen und die Quelldatei vor einem Import prüfen.'],
 ['Neuer Text','serum-cover.webp','03 / Änderung','Serum → AtopicV Serum','Differenz prüfen','Den alten und den neuen Namen nebeneinander lesen. Vor der Freigabe prüfen, ob die Bezeichnung zur Marke, Sprache und richtigen Produkt-ID gehört.']]],
 seo:['#9ccfff','Suchanalyse · Rechenbeispiel','Kann die Klickrate täuschen?','Mein Cockpit bringt Suchdaten und Nutzungsdaten je Shop zusammen. Dieses Modell zeigt, wie ein veränderter Gerätemix die gesamte Klickrate verschiebt.','Fiktive Vergleichsdaten · je 10.000 Einblendungen',[
-['Desktoplastig','dk-hamburg.webp','80 % Desktop · 20 % Mobil','4,4 % Klickrate','440 Klicks','Bei 8.000 Desktop-Einblendungen mit 5 % Klickrate kommen 400 Klicks zusammen. Die übrigen 2.000 mobilen Einblendungen liefern bei 2 % weitere 40.'],
-['Ausgeglichen','dk-gold.webp','50 % Desktop · 50 % Mobil','3,5 % Klickrate','350 Klicks','Je 5.000 Einblendungen ergeben 250 Klicks am Desktop und 100 auf dem Handy. Beide Einzelraten bleiben gleich. Allein die Gewichtung verändert den Gesamtwert.'],
-['Mobillastig','dk-strand.webp','20 % Desktop · 80 % Mobil','2,6 % Klickrate','260 Klicks','100 Klicks am Desktop und 160 auf dem Handy. Vor einer Änderung am Seitentitel würde ich die gleichen Suchanfragen je Gerät und Position vergleichen.']]]}
+['Desktoplastig','','80 % Desktop · 20 % Mobil','4,4 % Klickrate','440 Klicks','Bei 8.000 Desktop-Einblendungen mit 5 % Klickrate kommen 400 Klicks zusammen. Die übrigen 2.000 mobilen Einblendungen liefern bei 2 % weitere 40.'],
+['Ausgeglichen','','50 % Desktop · 50 % Mobil','3,5 % Klickrate','350 Klicks','Je 5.000 Einblendungen ergeben 250 Klicks am Desktop und 100 auf dem Handy. Beide Einzelraten bleiben gleich. Allein die Gewichtung verändert den Gesamtwert.'],
+['Mobillastig','','20 % Desktop · 80 % Mobil','2,6 % Klickrate','260 Klicks','100 Klicks am Desktop und 160 auf dem Handy. Vor einer Änderung am Seitentitel würde ich die gleichen Suchanfragen je Gerät und Position vergleichen.']]]}
 const el=document.querySelector('main>section')
 if(!el||!cases[slug]||document.querySelector('#shop33'))return
 const [color,kicker,title,intro,note,scenes]=cases[slug]
@@ -63,7 +63,11 @@ function select(i){
 const [,src,over,caption,head,copy]=scenes[i]
 for(const b of tabs.children)b.setAttribute('aria-pressed',String(b===tabs.children[i]))
 stage.querySelector('video')?.pause()
-const media=src.endsWith('mp4')?`<video muted playsinline loop preload="none" poster="serum-cover.webp" src="${src}"></video>`:`<img src="${src}" alt="" loading="lazy">`
+const figures=[
+'M104 95h24l21 92h110l20-67H135M180 210a10 10 0 1 1-20 0 10 10 0 1 1 20 0M255 210a10 10 0 1 1-20 0 10 10 0 1 1 20 0M181 87l16 16 35-40',
+'M136 172h128l-17-24v-34a47 47 0 1 0-94 0v34zM187 190q13 28 26 0M119 120q-5-41 24-64M281 120q5-41-24-64',
+'M95 124h160l-23-23m23 23-23 23M304 175H144l23-23m-23 23 23 23']
+const media=!src? `<svg style="position:absolute;inset:0;width:100%;height:100%;z-index:-3;background:radial-gradient(ellipse at 50% 40%,${['#22483c','#51324b','#334563'][i]},#0a1119)" viewBox="0 0 400 360"><g fill="none" stroke="#ffda91" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${slug==='seo'?'<circle cx="200" cy="142" r="75" stroke="#476479" stroke-width="26"/><circle cx="200" cy="142" r="75" stroke-width="26" pathLength="100" stroke-linecap="butt" stroke-dasharray="'+[80,50,20][i]+' 100" transform="rotate(-90 200 142)"/>':'<path d="'+figures[i]+'"/>'}</g></svg>` :src.endsWith('mp4')?`<video muted playsinline loop preload="none" poster="serum-cover.webp" src="${src}"></video>`:`<img src="${src}" alt="" loading="lazy">`
 stage.innerHTML=media+`<div class="vignette"><small>${over}</small><div class="metric">${slug==='seo'?'<div class="bars"><i style="width:'+([80,50,20][i])+'%"></i></div>':''}<b>${caption}</b></div></div>`
 answer.innerHTML=`<strong>${head}</strong><p>${copy}</p>`
 sync()
