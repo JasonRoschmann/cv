@@ -1,0 +1,18 @@
+.roles34,.roles34>div:last-child,.record34,.record34 a{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.roles34{margin:38px 0 14px;justify-content:space-between}
+#werdegang .roles34 h2{font:800 clamp(21px,2vw,32px) Manrope,sans-serif;letter-spacing:-.04em;margin:6px 0}
+#werdegang .roles34 small{font:11px monospace;color:#96dfcd}
+.roles34 button{font:700 13px Manrope,sans-serif;border:1px solid #fff3;background:#1a2229;color:#e5efee;border-radius:8px;padding:12px;cursor:pointer}
+.roles34 button[aria-pressed=true]{background:#e1ff52;color:#121719}
+#werdegang .work25[data-track="1"] a:last-child img,#werdegang .work25[data-track="2"] a:last-child img{image-rendering:auto;object-fit:cover}
+#werdegang .work25[data-track="1"] a:last-child img{object-fit:contain;background:radial-gradient(#343d65,#171927)}
+.record34{background:var(--grain),#1a1e22;padding:7px;box-shadow:var(--well);margin-bottom:8px}
+.record34>div{flex:1;padding:0 10px;color:#ffdb91}
+.record34 small{display:block;color:#bec8ce;font:11px Verdana}
+#world28 .record34 a{flex:1;display:grid;grid-template-columns:34px 1fr;box-shadow:var(--rim);background:var(--steel);color:#e5e3d6;padding:8px;font:12px Verdana}
+#world28 .record34 a:hover{background:#604625}
+.record34 b{display:block;color:#ffdc91;margin-top:3px}
+.record34 i{width:34px;height:34px;background:url(tools19.png) var(--column) center/600% 100% no-repeat;image-rendering:pixelated}
+@keyframes show34{from{transform:translateY(6px);opacity:.5}}
+@media(prefers-reduced-motion:no-preference){body:not(.still) .record34 i{background-image:url(tools19.gif)}body:not(.paused) #werdegang .work25[data-track] a{animation:show34 .32s ease-out backwards}#werdegang .work25 a:nth-child(2){animation-delay:.06s}#werdegang .work25 a:nth-child(3){animation-delay:.12s}}
+@media(max-width:850px){.record34{gap:4px;padding:5px}.record34>div{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px;padding:3px}.record34>div strong{font:700 12px Verdana}#world28 .record34 a{grid-template-columns:1fr;text-align:center;padding:6px 1px;font-size:10px;justify-items:center;gap:3px}.record34 i{width:24px;height:24px}.roles34>div:last-child{gap:4px;width:100%}.roles34 button{flex:auto;font-size:12px;padding:11px 6px}}

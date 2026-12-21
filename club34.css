@@ -1,0 +1,8 @@
+#club .discord34{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;font:800 15px/1.35 Manrope,sans-serif;background:#4854da;color:white;border:1px solid #97a0ff;border-radius:12px;box-shadow:0 6px 26px #5865f241;text-decoration:none}
+#club .discord34:hover{background:#3945c4}
+#club .discord34 img{width:26px;height:auto;flex:none}
+#content .choices button[title="FlowKI Discord"]{background:#4854da}
+#content .choices button[title="FlowKI Discord"] img{object-fit:contain;padding:7%;background:#4854da}
+#scene .feature[data-ref=club] .discordmark34{position:absolute;inset:5% 5% auto auto;width:48px;height:48px;display:grid;place-items:center;padding:10px;background:#5865f2;border-radius:14px;box-shadow:0 6px 18px #0005}
+#scene .feature[data-ref=club] .discordmark34 img{width:100%;height:auto;position:static}
+@media(max-width:740px){#scene .feature[data-ref=club] .discordmark34{width:36px;height:36px;padding:7px;border-radius:9px}}
