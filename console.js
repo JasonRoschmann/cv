@@ -3,7 +3,7 @@ customElements.define('profile-console',class extends HTMLElement{
   super();
   const root=this.attachShadow({mode:'open'});
   const data=[
-   ['Commerce','Shopify','shopify|shop|shops|e commerce|ecommerce|duftkumpels|ratgeber|metafelder|umsatz','Bei Duftkumpels habe ich 128 Ratgeber über Metafelder mit 60 Düften verbunden. Der monatliche Onlineumsatz lag nach dem Umbau bei 10.000–20.000 €, zuvor bei 4.000–5.000 €.','duftblick'],
+   ['Commerce','Shopify','shopify|shop|shops|e commerce|ecommerce|duftkumpels|ratgeber|metafelder|umsatz','Bei Duftkumpels arbeitete ich zwei Monate intensiv an Shopdesign, Meta, SEO, GEO und AEO. Ich verknüpfte 128 Ratgeber mit 60 Düften. Innerhalb weniger Monate stieg der monatliche Onlineumsatz des Shops von 4.000–5.000 € auf 10.000–20.000 €. Danach folgten einzelne Aufträge.','duftblick'],
    ['Commerce','Liquid','liquid|atopicv|theme|themes|shopify liquid|produktseite|webdesign','Für die mobile Serumseite von AtopicV konzipierte ich zwölf wiederverwendbare Liquid-Abschnitte. Das Projekt ist in Entwicklung.','at-video'],
    ['Commerce','Klaviyo','klaviyo|checkout|crm|warenkorb|email marketing|e mail marketing|kundenbindung','Wer die Erinnerung auf einem anderen Gerät öffnete, verlor seine Auswahl. Ich ersetzte den Warenkorb-Link in Klaviyo durch einen persönlichen Checkout-Link.','duftblick'],
    ['Marketing','SEO','seo|suchmaschinenoptimierung|sichtbarkeit|google suche|search console|klicks|wachstum|ergebnisse|kennzahlen','Die organischen Google-Klicks bei Duftkumpels stiegen von Mai bis November 2026 um 244 %. Ich prüfte 700 URLs und setzte Canonicals für 19 doppelte Beiträge.','google'],

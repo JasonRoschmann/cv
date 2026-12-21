@@ -8,7 +8,7 @@ cv.querySelector('.roles34 h2').textContent='Meine Arbeit im Detail'
 cv.querySelector('.roles34 small').textContent='PROJEKTE NACH SCHWERPUNKT'
 const facts=[
  [
- ['Duftkumpels','Ich verknüpfte Ratgeber mit Produkten und überarbeitete den Checkout. Der monatliche Onlineumsatz des gesamten Shops stieg von 4.000–5.000 € auf 10.000–20.000 €.','Shopify · Metafelder'],
+ ['Duftkumpels','Zwei Monate arbeitete ich intensiv an Design, Shopify, Meta und der Auffindbarkeit in Suchmaschinen und KI-Antworten. Innerhalb weniger Monate stieg der monatliche Onlineumsatz des Shops von 4.000–5.000 € auf 10.000–20.000 €. Danach übernahm ich einzelne Aufträge für neue Produkte, Kollektionen und Ankündigungen.','Shopify · SEO · GEO · AEO'],
  ['Vertrieb','Ich entwickelte eine Demo, die fehlende Belege vor der Freigabe markiert. Entferne die Bestätigung einer Leistung und prüfe, an welcher Stelle der Ablauf stoppt.','Firmenrecherche · Freigabe'],
  ['Kundenwebsites','Vom ersten Briefing bis zur Übergabe betreute ich über 100 Websites außerhalb von Shopify. In der Arbeitsprobe zeige ich, wie ich ein Angebot für Besucher verständlich aufbereite.','Webentwicklung · Beratung']
  ],
