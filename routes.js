@@ -276,7 +276,7 @@ body:not(.paused) #explorer nav a:hover :is(img,svg){transform:translateX(2px) s
 body:not(.paused) .launch24 a:hover img{transform:scale(1.1)}
 body.drawer:not(.paused) #explorer nav a{animation:enter24 .24s both;animation-delay:var(--delay24)}
 }`;document.head.append(css)
-panel.querySelector('.identity')?.insertAdjacentHTML('afterend','<div class="launch24"><a href="duftkumpels.html"><img alt="" src="dk-strand.webp"><span>Shopify <small>Shop-Umbau ↗</small></span></a><a href="akquise.html"><img alt="" src="sales38.svg" data-motion="sales-live38.svg"><span>KI-Vertrieb <small>Demo testen ↗</small></span></a></div>')
+panel.querySelector('.identity')?.insertAdjacentHTML('afterend','<div class="launch24"><div class="web43"><a href="https://duftkumpels.shop/" target="_blank" rel="noopener noreferrer" aria-label="Duftkumpels-Shop im neuen Tab öffnen"><small>duftkumpels.shop　↗</small><img alt="Shop-Startseite mit der Duftreise" src="showcase/duftreise.webp" data-motion="shop-side43.gif"></a><a href="duftkumpels.html"><span>Shopify</span>Shop-Umbau ↗</a></div><a href="akquise.html"><img alt="" src="sales38.svg" data-motion="sales-live38.svg"><span>KI-Vertrieb <small>Demo testen ↗</small></span></a></div>')
 panel.querySelectorAll('nav a').forEach((a,i)=>a.style.setProperty('--delay24',Math.min(i,8)*24+'ms'))
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 for(const img of panel.querySelectorAll('.launch24 img[data-motion]')){
@@ -321,9 +321,9 @@ document.head.append(style)
 })
 ;document.addEventListener('DOMContentLoaded',()=>{
 const slug=location.pathname.split('/').pop().split('.')[0].toLowerCase()
-const load33=name=>{const s=document.createElement('script');s.src=name+'.js?v=42';document.body.append(s)}
+const load33=name=>{const s=document.createElement('script');s.src=name+'.js?v=43';document.body.append(s)}
 load33('shell33')
 if(['akquise','knowledge-factory','jokersystems'].includes(slug))load33('ai33')
 if(['duftkumpels','atopicv','seo','pim'].includes(slug))load33('shop33')
 })
-;(()=>{if(!document.querySelector('link[href="edition40.css"]')){const sheet=document.createElement('link');sheet.href='edition40.css';sheet.rel='stylesheet';document.head.append(sheet)}})()
+;(()=>{if(!document.querySelector('link[href^="edition40.css"]')){const sheet=document.createElement('link');sheet.href='edition40.css?v=43';sheet.rel='stylesheet';document.head.append(sheet)}})()

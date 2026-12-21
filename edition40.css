@@ -27,7 +27,7 @@ body #explorer .launch24 a:hover small{color:#e1ff52}
 @keyframes fill40{from{transform:scaleX(0)}}
 @keyframes send40{0%,100%{transform:translateX(-22px);opacity:0}18%,77%{opacity:1}90%,100%{transform:translateX(26px);opacity:0}}
 @media(prefers-reduced-motion:no-preference){body:not(.paused) #scene40>*{animation:reveal40 .38s ease-out}body:not(.paused) .bars40 i{animation:fill40 .85s ease-out}body:not(.paused) .letter40{animation:send40 2.8s ease-in-out infinite}}
-@media(max-width:1020px){#scene40{grid-template-columns:1fr}#scene40 .media40{padding:18px}
+@media(max-width:1020px){#scene40{grid-template-columns:1fr}#scene40 .media40{padding:18px}}
 #scene40 .match40{width:min(100%,390px);padding:8px 0}
 #scene40 .match40 div{padding:14px;border:1px solid #ffffff26;border-radius:12px;background:#0a161c;overflow:hidden}
 #scene40 .match40 div:last-child{border-color:#e8c67b70;background:#231f17}
@@ -37,3 +37,22 @@ body #explorer .launch24 a:hover small{color:#e1ff52}
 #scene40 .match40 i{display:block;margin-left:26px;height:20px;width:2px;background:#8edbc0}
 @keyframes follow40{0%,100%{border-color:#ffffff30}30%{border-color:#dfff72}}
 @media(prefers-reduced-motion:no-preference){body:not(.paused) #scene40 .match40 div{animation:follow40 5.4s infinite}body:not(.paused) #scene40 .match40 div:nth-child(3){animation-delay:1.6s}body:not(.paused) #scene40 .match40 div:last-child{animation-delay:3.2s}}
+
+body #explorer .launch24 .web43{min-width:0;background:#182025;border:1px solid #ffffff27;border-radius:10px;overflow:hidden}
+body #explorer .launch24 .web43 a{display:block;min-height:0;border:0;border-radius:0;padding:0;color:#f5eee2}
+body #explorer .launch24 .web43 a small{display:block;text-align:center;padding:5px 0;font:500 10px monospace;letter-spacing:0;text-transform:none;color:#f2dbb9}
+body #explorer .launch24 .web43 img{display:block;width:100%;height:auto;aspect-ratio:1.55;object-position:top;object-fit:cover;transform:none}
+body #explorer .launch24 .web43 a+a{display:flex;justify-content:space-between;font:600 11px Manrope;padding:10px 8px;gap:3px;color:#a6e6d3}
+body #explorer .launch24 .web43 a+a span{color:white;font-size:13px}
+body #explorer .launch24 .web43 a:is(:hover,:focus-visible){background:#294039;outline-offset:-3px}
+#scene40 .media40,#scene40 .words40{min-width:0;overflow-wrap:anywhere}
+#scene40 .match40 div{display:flow-root}
+#scene40 .match40 strong{display:block}
+#scene40 .match40 img{height:56px;width:28%;object-fit:cover}
+@media(max-width:1020px){#scene40 .media40{padding:18px}#duftblick .switch40 button{flex:1;min-width:0;font-size:12px;padding:10px 3px}}
+
+body #explorer .launch24 .web43 img{aspect-ratio:228/126}
+body #explorer .launch24>a{position:relative;display:grid;grid-template-columns:42% 1fr;gap:7px;overflow:hidden}
+body #explorer .launch24>a img{width:100%;height:72px}
+@keyframes pulse43{0%,100%{opacity:.3;transform:scaleX(.12)}50%{opacity:1;transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) #explorer .launch24 .web43 a+a,body:not(.paused) #explorer .launch24>a{position:relative}body:not(.paused) #explorer .launch24 .web43 a+a:after,body:not(.paused) #explorer .launch24>a:after{content:'';position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,#87ffcd,transparent);animation:pulse43 4s ease-in-out infinite}body:not(.paused) #explorer .launch24>a:after{animation-delay:-2s}}

@@ -55,3 +55,36 @@ body[data-page="duftblick"] #shop33 .stage img{position:static;display:block;obj
 body[data-page="duftblick"] #shop33 .stage .vignette{position:static;display:block;padding:14px 18px;border:0;background:#111a20}
 body[data-page="duftblick"] #shop33 .stage .vignette small{display:none}
 body[data-page="duftblick"] #shop33 .stage .vignette b{font-size:19px;color:#ffdc95}
+
+#duftblick .dk41{border-radius:16px;background:linear-gradient(113deg,#171f21,#202b2e);grid-template-columns:52% 48%}
+#duftblick .dk41>div{padding:6% 4% 6% 9%}
+#duftblick .dk41 .brand42{display:inline-block;width:48px;height:53px;vertical-align:middle;margin:0 12px 0 0}
+#duftblick .dk41 h2{font-size:clamp(36px,4.35vw,94px);line-height:1;letter-spacing:-.06em;margin:28px 0 18px}
+#duftblick .dk41 h2 em{display:inline}
+#duftblick .dk41 figure{min-height:clamp(420px,36vw,640px)}
+#duftblick .dk41 a{padding:12px 16px;font-size:13px}
+#duftblick .dk41 .shop43{background:none;color:#f8deb4;border:1px solid #ffffff42}
+.facts43{font:500 14px Manrope;color:#d6d7ce;margin:22px 0 12px}.facts43 strong{color:#ffdc91}.facts43 span{margin:0 6px}
+.outcome43{display:grid;grid-template-columns:2fr 3fr;gap:5%;align-items:center;margin:32px 0;padding:25px 0;border-block:1px solid #f3d9b034}
+#duftblick .outcome43 h3{font:750 clamp(26px,3vw,56px)/1.15 Manrope;color:#ffda99;letter-spacing:-.055em;margin:8px 0}
+#duftblick .outcome43 p{font:600 16px/1.5 Manrope;margin:0 0 8px}
+#duftblick .outcome43 small{color:#bec6ca;font:500 13px/1.55 Manrope}
+#duftblick .proofband strong{color:#ffda99}
+#duftblick #shop33{grid-template-columns:minmax(0,39%) 1fr;align-items:center;margin:36px 0;min-height:0}
+#duftblick #shop33 .stage{display:grid;grid-template-rows:auto auto;height:auto;aspect-ratio:auto;min-height:0;padding:0;align-content:center;background:#111a20}
+#duftblick #shop33 .stage img{position:static;order:0;z-index:auto;width:100%;height:clamp(280px,26vw,390px);object-fit:contain}
+#duftblick #shop33 .stage .vignette{position:static;order:1;inset:auto;margin:0;padding:15px;text-align:center}
+#duftblick #shop33 .content{padding:clamp(18px,2.4vw,36px);min-height:0}
+#duftblick #shop33 .vignette b{font-size:17px}
+#duftblick .jump40{gap:7px}
+#duftblick #praxis{margin-top:24px;padding-top:24px}
+#duftblick .design41 img{width:100%;aspect-ratio:1.44}
+#content .case33[data-area=shop]:is(:not([data-step43]),[data-step43="0"]) .art33>img{object-fit:contain!important;background:#fff;padding:5% 18% 22%;filter:none!important;opacity:1!important;transform:none!important}
+#content .case33[data-area=shop]:is(:not([data-step43]),[data-step43="0"]) .phone33{background:#11191df5}
+@media(max-width:900px){#duftblick .dk41,#duftblick #shop33,.outcome43{grid-template-columns:1fr;gap:0}#duftblick .dk41>div{padding:22px}#duftblick .dk41 h2{font-size:clamp(32px,10.6vw,65px);margin:18px 0 10px}#duftblick .dk41 figure{min-height:0;height:clamp(320px,95vw,500px)}#duftblick .dk41 .brand42{width:37px;height:41px}#duftblick .dk41 a{font-size:12px;padding:11px 12px}#duftblick .jump40{display:grid;grid-template-columns:1fr 1fr}#duftblick .jump40 a{font-size:12px}#duftblick .jump40 a:last-child{grid-column:span 2}#duftblick .outcome43{margin:15px 0;padding:20px 0}#duftblick .outcome43 p{margin-top:10px}}
+
+#content .case33[data-area=shop]:is(:not([data-step43]),[data-step43="0"]) .art33{background:linear-gradient(115deg,#efe2c7,#fffdf8)}
+#content .case33[data-area=shop]:is(:not([data-step43]),[data-step43="0"]) .art33>img{width:29%!important;height:74%!important;inset:14% 5% auto auto!important;object-fit:contain!important;padding:0!important;mix-blend-mode:multiply}
+#content .case33[data-area=shop]:is(:not([data-step43]),[data-step43="0"]) .phone33{color:#fff3dc;background:#1a2828;width:55%;margin-top:7%;padding:13px;box-shadow:0 12px 24px #29261c24}
+#content .case33[data-area=shop] .phone33 em{color:inherit}
+@media(max-width:500px){#content .case33[data-area=shop] .phone33 strong{font-size:15px}}

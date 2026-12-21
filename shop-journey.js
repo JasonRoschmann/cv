@@ -1,7 +1,7 @@
 (() => {
  const options = [
-  {name:'Attar',choice:'Auftupfen',image:'dk-gold.webp',alt:'Parfumöle vor tropischer Küste',title:'Nah an der Haut.',copy:'Das alkoholfreie Parfumöl tupfst du direkt auf die Haut. Der Duft bleibt dezent und körpernah.'},
-  {name:'Extrait',choice:'Aufsprühen',image:'dk-hamburg.webp',alt:'Duftflakon vor der Hamburger Speicherstadt',title:'Mehr Präsenz.',copy:'Das alkoholhaltige Extrait trägst du als Spray auf. Es verteilt sich feiner und wirkt stärker im Raum.'}
+  {name:'Attar',choice:'Auftupfen',image:'dk42-1.webp',alt:'Duftkumpels · Attar-Kollektion',title:'Attar zum Auftupfen.',copy:'Das alkoholfreie Parfumöl tupfst du direkt auf die Haut. Der Duft bleibt dezent und körpernah.'},
+  {name:'Extrait',choice:'Aufsprühen',image:'dk42-4.webp',alt:'Ambra Al Hambra · Extrait de Parfum',title:'Mehr Präsenz.',copy:'Das alkoholhaltige Extrait trägst du als Spray auf. Es verteilt sich feiner und wirkt stärker im Raum.'}
  ];
  class ShopJourney extends HTMLElement {
   constructor(){
@@ -63,7 +63,9 @@ footer{padding:13px 5%;font-size:12px;color:#655740;text-align:center}
  .dark h3{margin-bottom:18px}.phone{min-width:69px}.phone strong{font-size:16px}
 }
 @container(max-width:380px){button,.dark button{font-size:12px;padding:10px 6px}.dark .group{display:grid;grid-template-columns:100%}.devices span{font-size:9px}.name{font-size:43px}.brand{font-size:10px}.devices{min-height:190px}.laptop strong{font-size:14px}}
-</style>
+figure{background:#f9f2df}figure img{object-fit:contain;background:white;padding:10% 12% 18%}figure:after{background:linear-gradient(transparent 65%,#241709eb)}figure .brand{visibility:hidden}.phone img,.laptop img{object-fit:contain;background:#fff}
+@media(max-width:600px){figure img{padding:5% 5% 12%}}
+figure img{height:74%;padding:6%;object-fit:contain}figure:after{display:none}figure{background:#24221d}figcaption{inset:0;justify-content:flex-end;align-items:center;text-align:center}.name{display:grid;place-items:center;height:26%;font-size:clamp(26px,4cqw,52px)}</style>
 <section aria-label="Duftkumpels – interaktive Kaufberatung">
  <div class="grid">
   <figure><img class="hero" loading="lazy" alt=""><figcaption><span class="brand">Duftkumpels</span><span class="name"></span></figcaption></figure>

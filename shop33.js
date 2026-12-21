@@ -67,13 +67,13 @@ const figures=[
 'M104 95h24l21 92h110l20-67H135M180 210a10 10 0 1 1-20 0 10 10 0 1 1 20 0M255 210a10 10 0 1 1-20 0 10 10 0 1 1 20 0M181 87l16 16 35-40',
 'M136 172h128l-17-24v-34a47 47 0 1 0-94 0v34zM187 190q13 28 26 0M119 120q-5-41 24-64M281 120q5-41-24-64',
 'M95 124h160l-23-23m23 23-23 23M304 175H144l23-23m-23 23 23 23']
-const media=!src? `<svg style="position:absolute;inset:0;width:100%;height:100%;z-index:-3;background:radial-gradient(ellipse at 50% 40%,${['#22483c','#51324b','#334563'][i]},#0a1119)" viewBox="0 0 400 360"><g fill="none" stroke="#ffda91" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${slug==='seo'?'<circle cx="200" cy="142" r="75" stroke="#476479" stroke-width="26"/><circle cx="200" cy="142" r="75" stroke-width="26" pathLength="100" stroke-linecap="butt" stroke-dasharray="'+[80,50,20][i]+' 100" transform="rotate(-90 200 142)"/>':'<path d="'+figures[i]+'"/>'}</g></svg>` :src.endsWith('mp4')?`<video muted playsinline loop preload="none" poster="serum-cover.webp" src="${src}"></video>`:`<img src="${src}" alt="" loading="lazy">`
+const media=!src? `<svg style="position:absolute;inset:0;width:100%;height:100%;z-index:-3;background:radial-gradient(ellipse at 50% 40%,${['#22483c','#51324b','#334563'][i]},#0a1119)" viewBox="0 0 400 360"><g fill="none" stroke="#ffda91" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${slug==='seo'?'<circle cx="200" cy="142" r="75" stroke="#476479" stroke-width="26"/><circle cx="200" cy="142" r="75" stroke-width="26" pathLength="100" stroke-linecap="butt" stroke-dasharray="'+[80,50,20][i]+' 100" transform="rotate(-90 200 142)"/>':'<path d="'+figures[i]+'"/>'}</g></svg>` :src.endsWith('mp4')?`<video muted playsinline loop preload="none" poster="serum-cover.webp" src="${src}"></video>`:`<img src="${src}" alt="" loading="eager">`
 stage.innerHTML=media+`<div class="vignette"><small>${over}</small><div class="metric">${slug==='seo'?'<div class="bars"><i style="width:'+([80,50,20][i])+'%"></i></div>':''}<b>${caption}</b></div></div>`
 answer.innerHTML=`<strong>${head}</strong><p>${copy}</p>`
 sync()
 }
 scenes.forEach(([label],i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>select(i);tabs.append(b)})
-const anchor=el.querySelector(slug==='duftkumpels'?'.proofband':slug==='atopicv'?'.pair':'.caseSplit')
+const anchor=el.querySelector(slug==='duftkumpels'?'shop-journey':slug==='atopicv'?'.pair':'.caseSplit')
 if(anchor)anchor.after(box);else el.append(box)
 select(0)
 })()
