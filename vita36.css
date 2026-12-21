@@ -1,0 +1,37 @@
+#werdegang .profile25{border-color:#b9dfa647;background:radial-gradient(ellipse at 86% 30%,#50623d66,transparent 58%),linear-gradient(115deg,#12171f,#142b28)}
+#werdegang .profile25>div>small{font:650 11px/1.5 monospace;letter-spacing:.065em;color:#a8e7c7}
+#werdegang .profile25 .links25 a:focus-visible,#werdegang #toggle36:focus-visible{outline:2px solid #e1ff52;outline-offset:3px}
+#werdegang .proof36{display:flex;align-items:center;justify-content:space-between;margin:16px 0 0;padding-top:12px;border-top:1px solid #ffffff20;gap:12px;flex-wrap:wrap;font:600 15px/1.4 Manrope,sans-serif;color:#d4dfe2}
+#werdegang #toggle36{padding:10px 13px;border:1px solid #86ddc35c;background:#142b2b;color:#a8f4dd;border-radius:8px;font:700 13px/1.4 Manrope,sans-serif;cursor:pointer}
+#werdegang #toggle36:hover,#werdegang #toggle36[aria-pressed=true]{color:#102520;background:#95efd7}
+#werdegang .work25{margin-top:12px;--theme36:#ddff61}
+#werdegang .work25[data-track="1"]{--theme36:#98edff}
+#werdegang .work25[data-track="2"]{--theme36:#ffd597}
+#werdegang .work25 a{background:linear-gradient(145deg,#192129,#11161b);border-radius:16px;box-shadow:0 10px 22px #0002}
+#werdegang .work25 a:hover{border-color:var(--theme36)}
+#werdegang .work25 a>b{color:var(--theme36)}
+#werdegang .work25.details36 a>:is(b,strong,span),#werdegang .notes36[hidden]{display:none}
+#werdegang .work25.details36 a{display:flex;flex-direction:column;gap:0;min-width:0;padding:0}
+#werdegang .work25.details36 img{height:92px;width:100%;object-fit:cover;position:static;aspect-ratio:auto}
+#werdegang .notes36{display:flex;flex:1;flex-direction:column;align-items:start;gap:12px;padding:18px;color:#d4dfe2;font:500 15px/1.55 Manrope,sans-serif}
+#werdegang .notes36 small{font:800 21px/1.15 Manrope,sans-serif;color:#f4f4eb;letter-spacing:-.03em;text-transform:none}
+#werdegang .notes36 em{margin-top:auto;color:var(--theme36);font:600 12px/1.4 monospace}
+#werdegang .notes36 b{color:#f4f4eb;margin:0;font:700 14px Manrope,sans-serif}
+@media(min-width:761px){#werdegang .profile25:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(#afdcbe33 1px,transparent 1px) 0 0/14px 14px;mask-image:linear-gradient(105deg,transparent 35%,#000 55%,transparent 73%)}}
+@media(max-width:980px){#werdegang .work25.details36{grid-template-columns:1fr}#werdegang .work25.details36 a{display:grid;grid-template-columns:minmax(76px,24%) 1fr}#werdegang .work25.details36 a img{height:100%;min-height:180px}#werdegang .notes36{padding:14px;gap:9px}}
+@media(max-width:500px){#werdegang .work25.details36 a{display:flex}#werdegang .work25.details36 a img{height:84px;min-height:0}#werdegang .proof36{gap:6px}#werdegang #toggle36{width:100%;text-align:center;min-height:44px}}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) #werdegang .work25 a{transition:transform .24s ease,border-color .24s ease}body:not(.paused) #werdegang .work25 a:hover{transform:translateY(-3px)}body:not(.paused) #werdegang .notes36{animation:show36 .28s ease-out}}
+@keyframes show36{from{opacity:.55;transform:translateY(7px)}}
+#werdegang .work25 a img[src^="data:image/svg"]{object-fit:contain!important;background:#121d28!important}
+#werdegang .work25 a img,#content .reels10 a img{opacity:1!important;filter:none!important;mask-image:none!important;object-fit:contain!important;width:100%!important;height:auto!important;aspect-ratio:16/10;background:#090e13;position:static!important;transform:none!important}
+#werdegang .work25 a:after,#werdegang .work25 a:before{display:none}
+#werdegang .work25 a{height:auto;min-width:0}
+#werdegang .work25 a>b{position:static;margin-top:12px}
+#werdegang .work25{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
+#zoom36{width:min(96vw,1120px);padding:10px;background:#12181e;border:1px solid #49545a;border-radius:14px;color:white}
+#zoom36::backdrop{background:#05080bed}
+#zoom36 img{display:block;width:100%;height:auto;max-height:76dvh;object-fit:contain}
+#zoom36 button,.zoom36{cursor:pointer;border:1px solid #87dcca66;background:#152727;color:#aff2dd;border-radius:8px;padding:10px 14px;font:700 13px Manrope}
+#zoom36 button{float:right;margin-bottom:8px}
+#werdegang .work25 a{position:relative}
+#werdegang .work25 .zoom36{position:absolute;top:8px;right:8px;z-index:5;font-size:18px;background:#0b141cea}

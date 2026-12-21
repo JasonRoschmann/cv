@@ -1,0 +1,24 @@
+#codex36{display:none}
+#image28[hidden]~#codex36{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:clamp(8px,2.4vh,24px);background:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 4px),radial-gradient(ellipse,#0c1521d9,#06101deb);text-align:left;text-decoration:none;padding:26px 8px;isolation:isolate;line-height:1.2}
+#art28 #legend28{z-index:2;pointer-events:none;background:#10151d;color:#ced6dc;font:11px Verdana;bottom:2px;left:3px}
+#art28 #trail32{z-index:3;top:3px;right:3px}
+#codex36:before{content:"";position:absolute;inset:9px;box-shadow:inset 0 0 0 1px #8f775f88,inset 0 0 36px #04090f;pointer-events:none}
+#codex36:focus-visible{outline:2px solid #ffdc81;outline-offset:-4px}
+.section36,.link36{font:700 clamp(11px,1vw,15px) monospace;color:var(--ink36);letter-spacing:.08em}
+.body36{display:flex;align-items:center;gap:clamp(14px,3vw,34px);color:#eaf1fa}
+.body36 strong{display:block;color:var(--ink36);font:clamp(34px,5vw,76px)/1.15 Pixel,monospace;text-shadow:0 3px #31241f}
+.body36 span,.lines36{font:700 clamp(12px,1.1vw,17px)/1.4 Verdana}
+.lines36{text-align:center;color:#ccd8e2;font-weight:400}
+.gem36{display:grid;place-items:center;position:relative;width:clamp(70px,12vw,166px);aspect-ratio:1;border:1px solid var(--ink36);background:radial-gradient(ellipse,#283848,#0e161e);box-shadow:inset 0 0 0 5px #0e1219,0 0 0 3px #493b34}
+.gem36:after{content:"";position:absolute;inset:-4px;border:4px solid var(--ink36);clip-path:polygon(0 0,14% 0,14% 100%,0 100%,0 86%,100% 86%,100% 100%,86% 100%,86% 0,100% 0,100% 14%,0 14%)}
+.gem36 svg{width:63%;filter:drop-shadow(0 0 9px var(--ink36))}
+@keyframes glow36{50%{opacity:.79;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:no-preference){body:not(.still) .gem36 svg{animation:glow36 3s ease-in-out infinite}}
+@media(max-width:850px),(max-height:590px){
+ #image28[hidden]~#codex36{gap:6px;padding:31px 7px 21px}
+ .body36{gap:12px}.body36 strong{font-size:clamp(24px,6vw,36px)}.body36 span,.lines36{font-size:11px}.section36{display:none}
+ .gem36{width:clamp(50px,14vw,75px)}
+ #art28 #legend28{font-size:9px;padding:3px}
+ #art28 #trail32{font-size:10px;padding:6px}
+}
+@media(max-width:400px){.body36 span{max-width:160px;display:block}.body36 span,.lines36{font-size:10px}}
