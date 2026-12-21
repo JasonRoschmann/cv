@@ -1,0 +1,55 @@
+name: Portfolio source captures
+on:
+  push:
+    branches: [portfolio-capture-44]
+    paths: ['.github/workflows/capture44.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts playwright@1.56.1
+          cat > shots.cjs <<'EOF'
+          const {chromium}=require('playwright')
+          ;(async()=>{
+            const b=await chromium.launch({channel:'chrome'})
+            try {
+              const p=await b.newPage({viewport:{width:1440,height:920},locale:'de-DE'})
+              await p.goto('https://duftkumpels.shop/',{waitUntil:'domcontentloaded',timeout:60000})
+              await p.waitForTimeout(5000)
+              await p.evaluate(()=>document.fonts.ready)
+              console.log(await p.title(),await p.locator('h1').first().textContent({timeout:8000}))
+              for(const [name,y] of [['home',0],['vitrine',880],['collection',1650]]){
+                await p.evaluate(y=>scrollTo(0,y),y)
+                await p.waitForTimeout(1900)
+                await p.screenshot({path:name+'44.jpg',quality:90})
+              }
+            }finally{await b.close()}
+          })()
+          EOF
+          node shots.cjs
+      - if: always()
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL 'https://discord.com/api/v10/invites/zbnPpsf7cc' -o invite.json
+          id=$(jq -er '.guild.id' invite.json)
+          icon=$(jq -er '.guild.icon' invite.json)
+          jq '.guild.name' invite.json
+          [[ "$id" == '1494147051351441521' && "$icon" =~ ^(a_)?[0-9a-f]{32}$ ]]
+          curl -fsSL "https://cdn.discordapp.com/icons/$id/$icon.png?size=512" -o flowki44.png
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in home44.jpg vitrine44.jpg collection44.jpg flowki44.png; do
+            if test -s "$RUNNER_TEMP/$f"; then cp "$RUNNER_TEMP/$f" "$f"; git add -- "$f"; fi
+          done
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Save storefront screenshots and public club icon [skip ci]'
+          git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:portfolio-capture-44
