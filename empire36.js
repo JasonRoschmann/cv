@@ -16,12 +16,18 @@ const entries=[
 function sync(){
  const index=[...keys.children].findIndex(x=>x.getAttribute('aria-pressed')==='true')
  if(index<0)return
- const [title,total,label,a,b,tone,rows]=entries[index]
+ entries.forEach(([title,total,label,a,b,tone,rows],n)=>{
  const paths=['','','','']
  rows.split('/').forEach((row,y)=>[...row].forEach((cell,x)=>{if(cell!=='0')paths[cell]+='M'+x+' '+y+'h1v1h-1Z'}))
  const glyph='<svg aria-hidden="true" viewBox="0 0 14 11" shape-rendering="crispEdges"><path fill="#fff5c6" d="'+paths[3]+'"/><path fill="'+tone+'" d="'+paths[2]+'"/><path fill="'+tone+'" opacity=".46" d="'+paths[1]+'"/></svg>'
+ const key=keys.children[n];if(!key)return
+ if(!key.querySelector('.badge37')){
+ const icon=document.createElement('span');icon.className='badge37';icon.innerHTML=glyph;key.prepend(icon)
+ }
+ if(n!==index)return
  book.style.setProperty('--ink36',tone)
  book.innerHTML='<div class="section36">EMPIRE　/　TESTARCHIV　0'+(index+1)+'</div><div class="body36"><div class="gem36">'+glyph+'</div><div><span>'+title+'</span><strong>'+total+'</strong><span>'+label+'</span></div></div><div class="lines36">'+a+'<br>'+b+'</div><div class="link36">Testbericht lesen ↗</div>'
+ })
 }
 book.onclick=()=>q('#open28').onclick?.()
 new MutationObserver(sync).observe(keys,{subtree:true,attributes:true,attributeFilter:['aria-pressed']})

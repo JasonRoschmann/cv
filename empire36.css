@@ -22,3 +22,7 @@
  #art28 #trail32{font-size:10px;padding:6px}
 }
 @media(max-width:400px){.body36 span{max-width:160px;display:block}.body36 span,.lines36{font-size:10px}}
+#keys28 .badge37{display:inline-grid;width:21px;height:18px;place-items:center;vertical-align:middle;margin-right:5px;flex-shrink:0}
+#keys28 .badge37 svg{width:100%;height:auto}
+#keys28 button[aria-pressed=true] .badge37{filter:drop-shadow(0 1px 4px #ffb63899)}
+@media(max-width:600px){#keys28 .badge37{width:16px;margin-right:2px}}

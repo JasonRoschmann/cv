@@ -3,7 +3,7 @@ const list=document.querySelector('.work25')
 if(list){
  const base=[...list.children],buttons=document.querySelectorAll('.roles34 button')
  const tracks=[[],[
- ['index.html#automation33','signal20.png','signal20.gif','Kundenservice · Regeldemo','3 Anfragetypen','Versand, Produktfragen und Erstattungen einordnen'],
+ ['index.html#automation33','service37.svg','service-motion37.svg','Kundenservice · Regeldemo','3 Anfragetypen','Versand, Produktfragen und Erstattungen einordnen'],
  ['knowledge-factory.html','knowledge.webp','','Marketing · Pilot','5 Videokonzepte','Eine Recherche in ein prüfbares Briefing übersetzen'],
  ['jokersystems.html','club-icon.webp','','Wissensmanagement','4 MCP-Werkzeuge','Das FlowKI-Magazin direkt in Claude durchsuchen']
  ],[

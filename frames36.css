@@ -15,3 +15,14 @@
 #content #cover35 #scene .feature:before{background:linear-gradient(#05070a70,transparent 30%,transparent 55%,#090f14 100%)}
 #content #cover35 .choices button:last-child img{object-fit:contain;background:#5865f2}
 @media(max-width:760px){#content #cover35 .selector #scene{inset:0 0 -12px;mask-image:none}}
+
+@media(min-width:1050px){
+ #content #cover35 .choices{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+ #content #cover35 .choices button img{height:clamp(50px,4.7vw,85px)}
+ #content #cover35 .choices .shot26{font-size:clamp(10px,.83vw,13px)}
+}
+#content #cover35 .choices button{transition:border-color .2s,box-shadow .2s}
+#content #cover35 .choices button[aria-pressed=true]{box-shadow:0 0 18px #ffdf851f}
+#content #cover35 .choices button:last-child img{padding:9px;box-sizing:border-box}
+@media(max-width:760px){#content #cover35 .choices button img{height:clamp(52px,16vw,84px)}}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) #content #cover35 .choices button img{transition:transform .32s ease}body:not(.paused) #content #cover35 .choices button:hover img{transform:scale(1.05)}}

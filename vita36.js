@@ -70,7 +70,11 @@ const img=a.querySelector('img')
 if(!img||a.querySelector('.zoom36'))return
 const b=document.createElement('button');b.type='button';b.className='zoom36';b.textContent='⤢'
 b.setAttribute('aria-label',a.querySelector('b').textContent+' vergrößern')
-b.onclick=e=>{e.preventDefault();e.stopPropagation();d.lastChild.src=img.src;d.setAttribute('aria-label',a.querySelector('b').textContent);d.showModal()}
+b.onclick=e=>{e.preventDefault();e.stopPropagation();const source=img.getAttribute('src')
+const large={'shop.gif':'dk-hamburg.webp','hamburg.webp':'dk-hamburg.webp','serum-cover.webp':'serum-desktop.webp'}
+const asset=large[source]||source
+d.style.width=asset.startsWith('data:')||asset.endsWith('.svg')||large[source]?'min(96vw,1080px)':'min(96vw,'+(img.naturalWidth+24)+'px)'
+d.lastChild.src=asset;d.setAttribute('aria-label',a.querySelector('b').textContent);d.showModal()}
 a.append(b)
 })
 add();new MutationObserver(add).observe(list,{childList:true})
