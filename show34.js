@@ -7,7 +7,7 @@ if(list){
  ['knowledge-factory.html','knowledge38.svg','knowledge-live38.svg','Marketing · Pilot','5 Videokonzepte','Eine Recherche in ein prüfbares Briefing übersetzen'],
  ['jokersystems.html','club-icon.webp','','Wissensmanagement','4 MCP-Werkzeuge','Das FlowKI-Magazin direkt in Claude durchsuchen']
  ],[
- ['duftkumpels.html','showcase/duftreise.webp','','Kaufberatung','128 Ratgeber','60 Düfte über Shopify-Metafelder verbinden'],
+ ['duftkumpels.html','attar44.jpg','','Kaufberatung','128 Ratgeber','60 Düfte über Shopify-Metafelder verbinden'],
  ['atopicv.html','serum-cover.webp','','Theme-Entwurf','12 Abschnitte','Wiederverwendbare Komponenten mit Liquid entwickeln'],
  ['pim.html','serum-001.jpg','','Produktdaten · Pilot','Import prüfen','Änderungen vor der Übernahme im Vergleich sehen']
  ]]

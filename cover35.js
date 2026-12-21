@@ -12,18 +12,6 @@ const lines=[
 let old=-1
 const card=q('.process35')
 card.className='process35'
-const front=q('#scene video')
-front.addEventListener('playing',()=>{
- const show=()=>front.classList.add('running35')
- if(!front.requestVideoFrameCallback){setTimeout(show,260);return}
- let last=0,stable=0
- function waitForFrames(t,meta){
-  stable=last&&t-last<90?stable+1:0;last=t
-  if(stable>=3||meta.mediaTime>1)show()
-  else front.requestVideoFrameCallback(waitForFrames)
- }
- front.requestVideoFrameCallback(waitForFrames)
-},{once:true})
 function update(){
  const i=slides.findIndex(a=>!a.hidden)
  if(i<0||i===old)return

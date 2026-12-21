@@ -56,3 +56,27 @@ body #explorer .launch24>a{position:relative;display:grid;grid-template-columns:
 body #explorer .launch24>a img{width:100%;height:72px}
 @keyframes pulse43{0%,100%{opacity:.3;transform:scaleX(.12)}50%{opacity:1;transform:scaleX(1)}}
 @media(prefers-reduced-motion:no-preference){body:not(.paused) #explorer .launch24 .web43 a+a,body:not(.paused) #explorer .launch24>a{position:relative}body:not(.paused) #explorer .launch24 .web43 a+a:after,body:not(.paused) #explorer .launch24>a:after{content:'';position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,#87ffcd,transparent);animation:pulse43 4s ease-in-out infinite}body:not(.paused) #explorer .launch24>a:after{animation-delay:-2s}}
+
+body #explorer .launch24 .web43 img{width:100%;height:auto;aspect-ratio:1440/920;object-fit:contain}
+body #explorer .launch24 .community44{background:linear-gradient(110deg,#08201d,#18202a);grid-template-columns:42% 1fr}
+body #explorer .launch24 .community44 img{object-fit:contain;height:62px;background:#071219;border:0}
+body #explorer .launch24>a{min-height:54px}
+body #explorer .launch24>a img{height:60px}
+body #explorer .launch24 .community44 span{font-size:13px}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) #explorer .community44 img{animation:light44 4s ease-in-out infinite}}
+@keyframes light44{50%{filter:brightness(1.16) drop-shadow(0 0 6px #3edbab66)}}
+#content #cover35 .choices button:last-child img{background:#091719;padding:0;object-fit:contain}
+#content #cover35 .selector #scene .feature[data-ref="duftblick"]{background:#0d141b}
+#content #cover35 #scene .feature[data-ref="duftblick"]:before{display:none}
+#content #cover35[data-case="0"] .selector #scene{inset:0;mask-image:none}
+#content #cover35 .selector #scene .feature .store44{position:absolute;inset:60px 0 64px;width:100%;height:calc(100% - 124px);object-fit:contain;border-radius:10px;display:block;opacity:1;filter:none}
+#content #cover35 .selector #scene .feature[data-ref="duftblick"]>div{bottom:0;padding:0 2%;text-align:left}
+#content #cover35 .selector #scene .feature[data-ref="duftblick"] strong{font-size:22px}
+#content #cover35[data-case="0"] .selector{grid-template-rows:auto minmax(clamp(295px,26vw,575px),1fr) auto auto}
+@media(max-width:760px){#content #cover35[data-case="0"] .selector{grid-template-rows:auto minmax(calc(60vw + 60px),1fr) auto auto}}
+
+#content .archive .tile[data-kind="club"]>div{background:radial-gradient(ellipse at center,#113f3d,#031416)}
+#content .archive .tile[data-kind="club"]>div>img{width:100%;height:100%;object-fit:contain}
+#content #cover35 .choices button:last-child img[src="flowki44.png"]{background:#071d1c;padding:0;object-fit:contain}
+#duftblick .design41 img{aspect-ratio:1440/920}
+#content .case33[data-area=shop][data-step43="1"] .art33>img{object-position:center top;object-fit:cover}body #explorer .launch24 .web43 img{aspect-ratio:284/182}
