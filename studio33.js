@@ -3,7 +3,7 @@ const samples=[
 [
 ['Welche Frage führt zum Produkt?','„Alkoholfrei“ ist eine Voraussetzung. Der Ratgeber erklärt, wie sich ein Attar auftragen lässt, und führt von der Frage zur passenden Kollektion.','DUFTKUMPELS','„Welches Parfum ist alkoholfrei?“','Ratgeber lesen →','dk-hamburg.webp'],
 ['128 Ratgeber, 60 Düfte','Über Shopify-Metafelder habe ich Ratgeber und Produkte verknüpft. So kann die Redaktion Zuordnungen direkt im Shop pflegen, ohne Links im Theme umzuschreiben.','SHOPIFY / METAFELDER','Attar zum Auftupfen','Passende Düfte →','showcase/duftreise.webp'],
-['Vom Handy zum Laptop','Wer unterwegs einen Duft auswählt, soll am Laptop weiterkaufen können. In meiner Demo kannst du das Gerät wechseln und prüfen, ob die Auswahl erhalten bleibt.','WARENKORB','Deine Auswahl bleibt erhalten','Am Laptop fortsetzen →','mail41.svg']
+['Vom Handy zum Laptop','Wer unterwegs einen Duft auswählt, soll am Laptop weiterkaufen können. In meiner Demo kannst du das Gerät wechseln und prüfen, ob die Auswahl erhalten bleibt.','WARENKORB','Deine Auswahl bleibt erhalten','Am Laptop fortsetzen →','dk42-24.webp']
 ],[
 ['Welche Leistung ist belegt?','Im Beispiel bietet ein Malerbetrieb Stuckrestaurierung an. Ich trenne die bestätigte Leistung von offenen Fragen, bevor die KI einen Text entwirft.','01　 RECHERCHE','Stuckrestaurierung','Quelle prüfen'],
 ['Ein konkreter Gesprächseinstieg','Aus der Leistung entsteht eine erste Seitenstruktur mit einer passenden Anfrage. Der Betrieb kann am konkreten Entwurf erklären, welche Angaben ihm für das Aufmaß fehlen.','02　 ENTWURF','Aufmaß für Stuckarbeiten','Vorschlag ansehen'],
@@ -38,7 +38,7 @@ root.querySelectorAll('.case33').forEach((el,k)=>{
  buttons.forEach((node,n)=>node.setAttribute('aria-pressed',String(i===n)))
  const copy=el.querySelector('.copy33');copy.innerHTML='<strong>'+title+'</strong><p>'+text+'</p>'
  card.querySelector('span').textContent=label;card.querySelector('strong').textContent=line;card.querySelector('em').textContent=action
- if(!k){const img=el.querySelector('img');img.src=src;img.alt=['Duftkumpels in der Speicherstadt','Shopansicht der Duftreise','Checkout-Link zwischen Handy und Laptop'][i]}else{stage=i;paint()}
+ if(!k){const img=el.querySelector('img');img.src=src;img.alt=['Duftkumpels in der Speicherstadt','Shopansicht der Duftreise','Ausgewählter Duft mit schwarzem DK-Siegel'][i]}else{stage=i;paint()}
  if(!reduced.matches&&!document.body.classList.contains('paused'))card.animate([{opacity:.55,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'ease-out'})
  })
  buttons[0].click()

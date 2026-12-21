@@ -21,6 +21,37 @@
 @media(max-width:850px){#duftblick .dk41,#duftblick .design41{grid-template-columns:1fr;gap:0}#duftblick .dk41>div{padding:26px 22px 0}#duftblick .dk41 h2{font-size:clamp(48px,12vw,80px);margin:18px 0}#duftblick .dk41 h2 em{display:inline}#duftblick .dk41 p{font-size:16px}#duftblick .dk41 figure{width:min(94%,365px);margin:0 auto 15px}#duftblick .design41{padding:22px}#duftblick .design41 a{margin-top:14px}}
 @media(max-width:420px){#duftblick .dk41 h2{font-size:11.2vw}}
 @keyframes distill41{from{transform:translateY(3%) rotate(-5deg);opacity:.2}to{transform:none;opacity:1}}
-@media(prefers-reduced-motion:no-preference){body:not(.paused) .dk41 figure img{animation:distill41 .85s cubic-bezier(.16,.85,.38,1)}}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) .dk41 figure img{animation:none}}
 
 #duftblick .dk41{height:auto;min-height:0;position:relative}#content .archive .tile[data-kind=duftblick]>div>img{object-fit:contain;background:#f6e8cc;transform:none}
+
+#duftblick .dk41{background:linear-gradient(125deg,#14272b,#0d151a 66%);border-color:#9bbfbe44;grid-template-columns:1fr 1fr}
+#duftblick .dk41>div{padding:7% 5% 7% 10%}
+#duftblick .dk41 .brand42{width:64px;height:70px;object-fit:contain;display:block;margin-bottom:22px;background:#fff;border-radius:4px;padding:4px}
+#duftblick .dk41 h2{font-size:clamp(54px,6.6vw,120px)}
+#duftblick .dk41 h2 em{color:#edbd79}
+#duftblick .dk41 figure{width:100%;margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:clamp(450px,44vw,780px)}
+#duftblick .exposure42{overflow:hidden;position:relative}
+#duftblick .exposure42 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+#duftblick .exposure42 img[hidden]{display:none}
+#duftblick .dk41 figcaption{position:static;background:#0b1419;color:#fce6c5;display:flex;align-items:center;gap:8px;padding:10px 14px;font:600 13px Manrope}
+.photobook42 span{flex:1}
+#duftblick .photobook42 button{width:44px;height:44px;border-radius:50%;border:1px solid #f4e3b94d;background:#17262c;font-size:19px;color:#ffdda0;cursor:pointer}
+#duftblick .photobook42 button:hover{background:#ffdda0;color:#101619}
+#content .archive .tile[data-kind=duftblick]>div>img{object-fit:cover;object-position:50% 45%}
+#werdegang .work25 a img[src="dk42-8.webp"]{object-fit:cover!important;object-position:50% 55%}
+#duftblick #shop33 .stage img{object-fit:contain;position:absolute;background:#fff}
+#duftblick #shop33 .stage{aspect-ratio:3/4;min-height:0;width:100%;align-self:center}
+#duftblick #shop33 .stage:after{background:linear-gradient(#0009,transparent 23%,transparent 71%,#000b)}
+#duftblick #shop33 .stage img{animation:none}
+.checkout42{width:100%;height:auto}
+@media(max-width:850px){#duftblick .dk41{grid-template-columns:1fr}#duftblick .dk41>div{padding:24px}#duftblick .dk41 .brand42{display:inline-block;width:42px;height:46px;vertical-align:middle;margin:0 12px 0 0}#duftblick .dk41 h2{font-size:clamp(32px,10.6vw,72px);line-height:1}#duftblick .dk41 figure{min-height:0;height:clamp(360px,111vw,550px)}#duftblick #shop33 .stage{max-height:420px}}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) #duftblick .dk41 .exposure42 img:not([hidden]){animation:focus42 .65s ease-out}}
+@keyframes focus42{from{opacity:.3;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+.handoff42 :is(strong,span){display:block;margin-top:8px}.handoff42 strong{color:#fff;font-size:19px}
+body[data-page="duftblick"] #shop33 .stage{display:block;aspect-ratio:auto;min-height:0;max-height:none;align-self:center}
+body[data-page="duftblick"] #shop33 .stage:after{display:none}
+body[data-page="duftblick"] #shop33 .stage img{position:static;display:block;object-fit:contain;max-height:clamp(280px,44vw,470px);height:auto;width:100%;background:#fff;animation:none}
+body[data-page="duftblick"] #shop33 .stage .vignette{position:static;display:block;padding:14px 18px;border:0;background:#111a20}
+body[data-page="duftblick"] #shop33 .stage .vignette small{display:none}
+body[data-page="duftblick"] #shop33 .stage .vignette b{font-size:19px;color:#ffdc95}

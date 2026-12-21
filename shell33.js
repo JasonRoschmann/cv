@@ -79,7 +79,7 @@ const search=document.querySelector('#catalogSearch')
 const all=get('Alle')
 if(!all||!get('KI')||!get('Commerce'))return
 for(const [key,asset,tag,title,copy] of [
- ['Commerce','showcase/duftreise.webp','01 / SHOPIFY','E-Commerce','Von der ersten Suchanfrage bis zum Kauf auf einem zweiten Gerät.'],
+ ['Commerce','dk42-20.webp','01 / SHOPIFY','E-Commerce','Von der ersten Suchanfrage bis zum Kauf auf einem zweiten Gerät.'],
  ['KI','sales38.svg','02 / AUTOMATION','KI im Vertrieb','Aus Betriebsdaten entsteht ein Entwurf, den du selbst prüfen kannst.']
 ]){
  const target=get(key),btn=document.createElement('button')
