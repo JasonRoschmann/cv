@@ -1,0 +1,39 @@
+
+body #explorer .launch24{grid-template-columns:1fr;gap:7px;margin:12px}
+body #explorer .launch24 a{min-height:60px;align-items:center;padding:0;gap:11px;background:#131c24;font:750 14px Manrope}
+body #explorer .launch24 a:before{display:none}
+body #explorer .launch24 a img{width:63px;height:60px;position:static;z-index:auto;object-fit:cover}
+body #explorer .launch24 a small{display:block;color:#a6c4c6;font:600 11px/1.6 Manrope}
+body #explorer .launch24 a:hover small{color:#e1ff52}
+#duftblick :is(#umbau,#beratung,#praxis,#bilder,#google){scroll-margin-top:130px}
+#duftblick .jump40,#duftblick .switch40{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+#duftblick .jump40 a,#duftblick .switch40 button{padding:10px 12px;border-radius:8px;font:650 13px Manrope;color:#dfe9e9;background:#152029;border:1px solid #ffffff20;text-decoration:none;cursor:pointer}
+#duftblick .jump40 a:hover,#duftblick .switch40 button[aria-pressed=true]{background:#e2ff66;color:#141824}
+#duftblick .story40{margin:40px 0;border-block:1px solid #ffffff24;padding:32px 0}
+#duftblick .story40 h3{margin:10px 0;font:800 clamp(26px,3vw,46px)/1.1 Manrope;letter-spacing:-.04em}
+#scene40{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#111a20;border:1px solid #ffffff15;border-radius:16px;overflow:hidden}
+#scene40 .media40{background:radial-gradient(ellipse at center,#214443,#0b1318);display:grid;place-items:center;align-self:stretch;color:#93e5d6;padding:6%;min-width:0}
+#scene40 .words40{padding:clamp(18px,2.1vw,36px)}
+#scene40 h4{font:750 clamp(21px,1.8vw,30px)/1.2 Manrope;margin:12px 0;color:#fffbef}
+#scene40 .words40 p{font:500 15px/1.6 Manrope;color:#ccd4dc;margin:10px 0}
+#scene40 a{display:inline-block;color:#dfff72;font:700 14px Manrope;margin-top:10px}
+#scene40 .bars40{width:93%;padding:20px 0}
+#scene40 .bars40 div{display:flex;justify-content:space-between;font:600 15px Manrope;color:white;margin-top:20px}
+#scene40 .bars40 i{display:block;background:#ffb985;height:12px;margin:9px 0;border-radius:4px;transform-origin:left}
+#scene40 .bars40 i:last-of-type{background:#aafada;width:6.7227%}
+#scene40 .bars40 strong{display:block;font:800 28px Manrope;margin-top:20px}
+#scene40 .transfer40{width:100%;max-height:350px}
+@keyframes reveal40{from{opacity:.35;transform:translateY(7px)}}
+@keyframes fill40{from{transform:scaleX(0)}}
+@keyframes send40{0%,100%{transform:translateX(-22px);opacity:0}18%,77%{opacity:1}90%,100%{transform:translateX(26px);opacity:0}}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) #scene40>*{animation:reveal40 .38s ease-out}body:not(.paused) .bars40 i{animation:fill40 .85s ease-out}body:not(.paused) .letter40{animation:send40 2.8s ease-in-out infinite}}
+@media(max-width:1020px){#scene40{grid-template-columns:1fr}#scene40 .media40{padding:18px}
+#scene40 .match40{width:min(100%,390px);padding:8px 0}
+#scene40 .match40 div{padding:14px;border:1px solid #ffffff26;border-radius:12px;background:#0a161c;overflow:hidden}
+#scene40 .match40 div:last-child{border-color:#e8c67b70;background:#231f17}
+#scene40 .match40 img{float:right;width:26%;height:64px;object-fit:cover;border-radius:8px;margin-left:10px}
+#scene40 .match40 small{font:650 11px monospace;color:#a8e3cc}
+#scene40 .match40 strong{display:block;color:white;margin-top:5px;font:700 clamp(15px,1.3vw,20px)/1.25 Manrope}
+#scene40 .match40 i{display:block;margin-left:26px;height:20px;width:2px;background:#8edbc0}
+@keyframes follow40{0%,100%{border-color:#ffffff30}30%{border-color:#dfff72}}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) #scene40 .match40 div{animation:follow40 5.4s infinite}body:not(.paused) #scene40 .match40 div:nth-child(3){animation-delay:1.6s}body:not(.paused) #scene40 .match40 div:last-child{animation-delay:3.2s}}
