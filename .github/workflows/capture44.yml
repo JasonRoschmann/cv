@@ -31,16 +31,30 @@ jobs:
               }
               await p.waitForTimeout(1400)
               if(await p.getByText('Ablehnen',{exact:true}).first().isVisible())throw Error('Cookie banner still present')
-              for(let i=0;i<32;i++){
-                await p.waitForTimeout(155)
-                await p.screenshot({path:'motion'+i+'.jpg',quality:86})
+              const dismiss=async()=>{
+                for(const btn of await p.getByRole('button',{name:/^(schließen|close|×|popup schließen|newsletter schließen)$/i}).all()){
+                  if(await btn.isVisible())await btn.click({timeout:1500}).catch(()=>{})
+                }
+                await p.keyboard.press('Escape')
               }
-              console.log(await p.title(),await p.locator('h1').first().textContent({timeout:8000}))
-              for(const [name,y] of [['home',0],['vitrine',880],['collection',1650]]){
-                await p.evaluate(y=>scrollTo(0,y),y)
-                await p.waitForTimeout(1900)
-                await p.screenshot({path:name+'44.jpg',quality:90})
+              await p.evaluate(()=>scrollTo(0,920))
+              await p.waitForTimeout(3600)
+              await dismiss()
+              await p.waitForTimeout(850)
+              await p.screenshot({path:'display44.jpg',quality:90})
+              await p.evaluate(()=>scrollTo(0,0))
+              await p.waitForTimeout(1500)
+              for(let i=0;i<48;i++){
+                let t=Math.max(0,Math.min(1,(i-9)/14,(44-i)/12))
+                await p.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),Math.round(920*t*t*(3-2*t)))
+                await p.waitForTimeout(90)
+                await p.screenshot({path:'motion'+i+'.jpg',quality:85})
               }
+              await p.goto('https://duftkumpels.shop/collections/attar',{waitUntil:'domcontentloaded'})
+              await p.waitForTimeout(3400)
+              await dismiss()
+              await p.waitForTimeout(600)
+              await p.screenshot({path:'attar44.jpg',quality:91})
             }finally{await b.close()}
           })()
           EOF
@@ -48,14 +62,14 @@ jobs:
           python -m pip install pillow
           python - <<'PY'
           from PIL import Image
-          frames=[Image.open('motion%d.jpg'%i).resize((324,207),Image.Resampling.LANCZOS) for i in range(32)]
-          frames[0].save('shop44.gif',save_all=True,append_images=frames[1:],duration=240,loop=0,optimize=True)
+          frames=[Image.open('motion%d.jpg'%i).resize((324,207),Image.Resampling.LANCZOS) for i in range(48)]
+          frames[0].save('scroll44.gif',save_all=True,append_images=frames[1:],duration=175,loop=0,optimize=True)
           PY
       - name: Save captures
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for f in home44.jpg vitrine44.jpg collection44.jpg shop44.gif; do
+          for f in display44.jpg attar44.jpg scroll44.gif; do
             if test -s "$RUNNER_TEMP/$f"; then cp "$RUNNER_TEMP/$f" "$f"; git add -- "$f"; fi
           done
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Save storefront screenshots and public club icon [skip ci]'
