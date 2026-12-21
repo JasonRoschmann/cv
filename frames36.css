@@ -26,3 +26,6 @@
 #content #cover35 .choices button:last-child img{padding:9px;box-sizing:border-box}
 @media(max-width:760px){#content #cover35 .choices button img{height:clamp(52px,16vw,84px)}}
 @media(prefers-reduced-motion:no-preference){body:not(.paused) #content #cover35 .choices button img{transition:transform .32s ease}body:not(.paused) #content #cover35 .choices button:hover img{transform:scale(1.05)}}
+
+#cover35 #scene .feature>.hero38{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:55% center;opacity:1;filter:none}
+#cover35 .choices button img[src$="38.svg"]{object-position:56% center}

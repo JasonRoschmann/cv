@@ -4,7 +4,7 @@ if(list){
  const base=[...list.children],buttons=document.querySelectorAll('.roles34 button')
  const tracks=[[],[
  ['index.html#automation33','service37.svg','service-motion37.svg','Kundenservice · Regeldemo','3 Anfragetypen','Versand, Produktfragen und Erstattungen einordnen'],
- ['knowledge-factory.html','knowledge.webp','','Marketing · Pilot','5 Videokonzepte','Eine Recherche in ein prüfbares Briefing übersetzen'],
+ ['knowledge-factory.html','knowledge38.svg','knowledge-live38.svg','Marketing · Pilot','5 Videokonzepte','Eine Recherche in ein prüfbares Briefing übersetzen'],
  ['jokersystems.html','club-icon.webp','','Wissensmanagement','4 MCP-Werkzeuge','Das FlowKI-Magazin direkt in Claude durchsuchen']
  ],[
  ['duftkumpels.html','hamburg.webp','shop.gif','Kaufberatung','128 Ratgeber','60 Düfte über Shopify-Metafelder verbinden'],

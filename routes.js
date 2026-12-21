@@ -52,7 +52,7 @@ function peek36(i){
  preview36.replaceChildren()
  const row=visibleRows[i];if(!row)return
  const w=works.find(x=>x.id===row.id)
- const src={duftblick:'hamburg.webp',akquise:'pipeline.webp',knowledge:'knowledge.webp',studio:'studio.webp',werdegang:'jason-studio.webp',nk:'nk-home.webp',top:'jason-studio.webp'}[row.id]
+ const src={duftblick:'dk-hamburg.webp',akquise:'sales38.svg',knowledge:'knowledge38.svg',studio:'studio38.svg',werdegang:'jason-studio.webp',nk:'nk-home.webp',top:'jason-studio.webp'}[row.id]
  if(src){const img=new Image();img.alt='';img.src=src;preview36.append(img)}
  const title=document.createElement('strong'),desc=document.createElement('p'),btn=document.createElement('button')
  title.textContent=row.title;desc.textContent=w?.summary||row.terms||'';btn.textContent='Öffnen ↗';btn.onclick=()=>{palette.close();go(row.id)}
@@ -74,7 +74,7 @@ function render(){
  visibleRows.forEach(({title,id},i)=>{
  const btn=document.createElement('button'),suffix=document.createElement('span');
  btn.textContent=title;suffix.textContent=works.find(x=>x.id===id)?.category||'↗';btn.onpointerenter=btn.onfocus=()=>{results.children[selected]?.classList.remove('active');selected=i;btn.classList.add('active');peek36(i)};btn.append(suffix);
- const thumb={duftblick:'dk-hamburg.webp',akquise:'pipeline.webp',knowledge:'knowledge.webp',werdegang:'jason-studio.webp',studio:'studio.webp',club:'discord34.svg','at-video':'serum-cover.webp'}[id]
+ const thumb={duftblick:'dk-hamburg.webp',akquise:'sales38.svg',knowledge:'knowledge38.svg',werdegang:'jason-studio.webp',studio:'studio38.svg',club:'discord34.svg','at-video':'serum-cover.webp'}[id]
  if(thumb){const pic=new Image();pic.alt='';pic.src=thumb;pic.width=35;pic.height=35;pic.style.cssText='border-radius:7px;object-fit:cover;flex:none';btn.prepend(pic)}
  btn.onclick=()=>{palette.close();go(id)};
  if(!i)btn.className='active';results.append(btn);
