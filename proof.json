@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T10:46Z",
+  "updated": "2026-12-21T12:55Z",
   "user": "JasonRoschmann",
   "weeks": [
     [
@@ -102,10 +102,11 @@
       0
     ],
     [
-      0
+      28,
+      18
     ]
   ],
-  "total": 247,
+  "total": 293,
   "ships": [
     {
       "repo": "JasonRoschmann/cv",
