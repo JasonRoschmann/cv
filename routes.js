@@ -97,12 +97,15 @@ window.addEventListener('pageshow',()=>{try{let pref=sessionStorage.getItem('jro
 document.addEventListener('DOMContentLoaded',()=>{
  updateMotion();
  const videos=all('main video');
+ const first=document.querySelector('#cover35 #scene video')
+ let introReady=!first;
+ if(first)setTimeout(()=>{introReady=true;sync(first)},550);
  const sync=v=>{
- if(!paused&&v._seen&&!document.hidden&&!navigator.connection?.saveData)v.play().catch(()=>{});else v.pause();
+ if((v!==first||introReady)&&!paused&&v._seen&&!document.hidden&&!navigator.connection?.saveData)v.play().catch(()=>{});else v.pause();
  };
- const obs=new IntersectionObserver(events=>events.forEach(e=>{e.target._seen=e.isIntersecting;sync(e.target)}),{threshold:.08});
+ const obs=new IntersectionObserver(events=>events.forEach(e=>{e.target._seen=e.isIntersecting&&(e.target!==first||e.intersectionRatio>=(matchMedia("(max-width:760px)").matches ? .72 : .38));sync(e.target)}),{threshold:[.08,.38,.72]});
  videos.forEach(v=>obs.observe(v));window.addEventListener('jr-motion',()=>videos.forEach(sync));document.addEventListener('visibilitychange',()=>videos.forEach(sync));
- if(!paused)anime({targets:'main > .pagehead,main > section,main > .portal',opacity:[.3,1],translateY:[14,0],duration:260,easing:'easeOutCubic'});
+ if(!paused)anime({targets:'main > .pagehead,main > section',opacity:[.3,1],translateY:[14,0],duration:260,easing:'easeOutCubic'});
 });
 })();
 ;document.addEventListener('DOMContentLoaded',()=>{if(document.querySelector('.nextCase')){const js=document.createElement('script');js.src='cases20.js';document.body.append(js)}});

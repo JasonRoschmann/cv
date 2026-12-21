@@ -82,7 +82,7 @@ if(current==='tibia'){
   send.disabled=loss.disabled=false;
  }
 }
-if(current==='top'){
+if(current==='top'&&!document.querySelector('#cover35')){
  const hero=document.querySelector('.portal'),canvas=document.createElement('canvas'),g=canvas.getContext('2d');
  canvas.className='ribbon9';canvas.setAttribute('aria-hidden','true');canvas.width=1200;canvas.height=620;hero.prepend(canvas);
  const slides=[...hero.querySelectorAll('.feature')],colors=['#e9b367','#8effd9','#aa89ff','#83c5ff','#b3a5ff','#42eadd'];

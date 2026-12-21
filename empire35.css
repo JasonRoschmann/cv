@@ -1,0 +1,29 @@
+#top #empire #journal .log14{grid-template-columns:minmax(210px,26%) minmax(0,1fr);grid-template-rows:auto auto}
+#journal #entries14{grid-row:1/3;grid-template-columns:1fr}
+#journal #entries14 button{display:flex;align-items:center;gap:8px;white-space:normal;min-height:48px;padding:8px;color:#e3e3da;background:var(--steel);box-shadow:var(--rim);font:700 13px/1.35 Verdana}
+#journal #entries14 button[aria-pressed=true]{background:linear-gradient(90deg,#724722,#3e2e1d);color:#ffdc91;box-shadow:inset 0 0 0 1px #b48143}
+#entries14 i{display:block;width:28px;height:28px;flex:none;background:url(tools19.png) var(--pos35) center/600% 100% no-repeat;image-rendering:pixelated}
+#journal #report14{padding:14px;min-width:0;background:#171d22;scroll-margin-top:135px}
+#journal #report14 p{font:14px/1.65 Verdana,sans-serif;color:#d4dadd}
+#journal #report14 code{overflow-wrap:anywhere;white-space:normal}
+#journal .meter14{display:none}
+#journal .scan35{display:grid;grid-template-columns:1fr 32% 1fr;align-items:center;gap:12px;box-shadow:var(--well);padding:16px;margin:0 0 16px;background:radial-gradient(#9df1cb12 1px,transparent 1px) 0 0/7px 7px,linear-gradient(140deg,#11272c,#14151f);font:12px/1.45 Verdana;color:#c5d5df}
+.scan35 strong{display:block;color:#ffdc91;text-shadow:1px 2px #0e1114;font:normal clamp(17px,2.1vw,30px)/1.4 Pixel,Verdana}
+#journal .aux35 strong{font-size:clamp(14px,1.35vw,22px);color:#a7e7dc}
+.scan35 svg{width:100%;display:block}
+.note35{grid-column:1/-1;padding-top:10px;border-top:1px dashed #55716b;color:#f5e8bd}
+#journal .pager35{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#f9d690;font:700 12px monospace}
+#journal .pager35 button{min-height:44px;background:var(--steel);box-shadow:var(--rim);color:#ffe0a2;font:bold 12px Verdana;padding:9px 16px;cursor:pointer}
+@keyframes test35{from{opacity:.08;transform:translateY(3px)}}
+@media(prefers-reduced-motion:no-preference){body:not(.still) #journal .scan35 rect{animation:test35 .28s var(--d) backwards}body:not(.still) #entries14 i{background-image:url(tools19.gif)}}
+@media(max-width:850px){
+#top #empire #journal .log14{grid-template-columns:minmax(0,1fr)}
+#journal #entries14{grid-row:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+#journal #entries14 button{font-size:11px;padding:5px;gap:4px;overflow-wrap:anywhere}
+#journal #entries14 i{width:20px;height:20px}
+#journal #report14{scroll-margin-top:6px;padding:10px}
+#journal .scan35{padding:10px;grid-template-columns:1fr 1fr;gap:8px;font-size:11px}
+.scan35 .aux35{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#journal .scan35 strong{font-size:18px}
+#journal .aux35 strong{font-size:13px}
+}

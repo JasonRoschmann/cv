@@ -1,0 +1,23 @@
+#werdegang .rail35{display:grid;grid-template-columns:repeat(6,1fr);margin:18px 0 30px;gap:4px}
+#werdegang .rail35 a{display:grid;justify-items:center;gap:6px;padding:12px 3px;border-radius:8px;background:#1a2228;color:#cfdddf;text-align:center;font:700 12px Manrope,sans-serif}
+#werdegang .rail35 a:is(:hover,[aria-current]){background:#deff55;color:#0f151c}
+#werdegang .rail35 svg,#werdegang .stamp35 svg{width:24px;height:24px}
+#werdegang .item35{display:grid;grid-template-columns:19fr 47fr 34fr;align-items:start;gap:clamp(12px,2vw,28px);padding:30px 8px 30px 26px;scroll-margin-block:115px 80px;border-inline-start:2px solid #3c5151;position:relative}
+#werdegang .item35:before{top:43px;background:#8bddd3}
+#werdegang .item35.now26{border-inline-start-color:#deff55;background:linear-gradient(100deg,#d9ff580b,transparent)}
+#werdegang .item35.now26:before{background:#deff55}
+#werdegang .stamp35{display:flex;align-items:center;gap:8px;color:#90e7d8;font:600 16px monospace;margin:6px 0 12px}
+#werdegang .item35 small{font:500 13px Manrope,sans-serif;color:#c5cccf;letter-spacing:0;text-transform:none}
+#werdegang .item35 .role25{font-size:15px;overflow-wrap:anywhere}
+#werdegang .item35 strong{font:800 clamp(19px,1.9vw,29px)/1.22 Manrope,sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}
+#werdegang .item35 p{font:500 15px/1.58 Manrope,sans-serif;color:#ccd5da;max-width:56ch;margin:12px 0}
+#werdegang .skill35{display:flex;gap:6px;flex-wrap:wrap}
+#werdegang .skill35 span{color:#c3dfdb;font:600 12px Manrope,sans-serif;background:#1a2a2d;padding:5px 9px;border-radius:6px}
+#werdegang .item35 .bridge26{display:block;position:relative;overflow:hidden;padding:0 12px 12px;margin:0;background:#121b22;border:1px solid #ffffff20;border-radius:12px;font-size:13px;align-self:start}
+#werdegang .item35 .bridge26:hover{border-color:#deff55}
+#werdegang .item35 .bridge26 b{display:block;color:#a6bbc9;font:500 11px/1.4 monospace;margin:11px 0 4px}
+#werdegang .item35 .bridge26 span{font-size:14px}
+#werdegang .item35 .demo35{display:block;position:static;margin:0 -12px;width:calc(100% + 24px);max-width:none;aspect-ratio:2.55;height:auto;object-fit:cover;border-radius:0}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) #werdegang .demo35{transition:scale .35s ease}body:not(.paused) #werdegang .bridge26:hover .demo35{scale:1.04}}
+@media(max-width:1210px){#werdegang .rail35{grid-template-columns:repeat(3,1fr)}#werdegang .item35{grid-template-columns:1fr 1fr}#werdegang .item35 small{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}#werdegang .item35 .role25,#werdegang .stamp35{margin:0}}
+@media(max-width:760px){#werdegang .rail35{grid-template-columns:1fr 1fr}#werdegang .rail35 a{display:flex;padding:10px;justify-content:center;flex-wrap:wrap;font-size:11px}#werdegang .rail35 svg{width:18px;height:18px}#werdegang .item35{grid-template-columns:minmax(0,1fr);padding:22px 2px 25px 16px}#werdegang .item35:before{top:29px}#werdegang .item35 small{gap:7px}#werdegang .item35 .role25{font-size:14px}}
